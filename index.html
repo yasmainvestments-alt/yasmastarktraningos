@@ -6,7 +6,7 @@
   <title>YasmaStark Training OS | Progresión Médico-Deportiva</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-void: #040508;
@@ -43,7 +43,6 @@
       line-height: 1.45;
     }
 
-    /* Fondo de Partículas Ambientales */
     #particle-canvas {
       position: fixed;
       top: 0;
@@ -77,7 +76,6 @@
       left: -100px;
     }
 
-    /* Contenedor Principal */
     .app-shell {
       position: relative;
       z-index: 1;
@@ -86,7 +84,6 @@
       padding: 16px 16px 40px;
     }
 
-    /* iOS Dynamic Island Timer & Round Pill */
     .dynamic-island-wrapper {
       position: sticky;
       top: 12px;
@@ -124,20 +121,19 @@
       cursor: pointer;
     }
 
-    /* Overlay Pantalla Completa 100vw x 100vh para Temporizador y Rounds */
     .fullscreen-timer-overlay {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       z-index: 150;
-      background: radial-gradient(circle at 50% 20%, rgba(0, 245, 255, 0.14) 0%, rgba(4, 5, 8, 0.97) 65%);
+      background: radial-gradient(circle at 50% 20%, rgba(0, 245, 255, 0.14) 0%, rgba(4, 5, 8, 0.98) 65%);
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
       display: none;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px 18px 28px;
+      padding: 20px 18px 96px;
       overflow-y: auto;
       opacity: 0;
       transform: scale(0.96);
@@ -167,6 +163,60 @@
       padding: 16px 18px;
     }
 
+    /* Botón único de ronda: cian neón animado, solo número */
+    .round-hero-btn {
+      width: 100%;
+      height: 92px;
+      border-radius: 22px;
+      border: 2px solid var(--cyan-neon);
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.95) 0%, rgba(0, 195, 255, 0.85) 100%);
+      color: #020810;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 26px rgba(0, 245, 255, 0.65), inset 0 0 14px rgba(255, 255, 255, 0.45);
+      animation: neonRoundPulse 2.1s ease-in-out infinite;
+      transition: transform 0.18s var(--ios-bounce), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .round-hero-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 38px rgba(0, 245, 255, 0.9);
+    }
+
+    .round-hero-btn:active {
+      transform: scale(0.92);
+      animation: roundTapFlash 0.36s ease-out;
+    }
+
+    .round-hero-btn.done {
+      background: rgba(0, 255, 163, 0.18);
+      border-color: var(--success);
+      color: var(--success);
+      box-shadow: 0 0 24px rgba(0, 255, 163, 0.45);
+      animation: none;
+    }
+
+    @keyframes neonRoundPulse {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(0, 245, 255, 0.55), 0 0 42px rgba(0, 245, 255, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 34px rgba(0, 245, 255, 0.92), 0 0 60px rgba(0, 245, 255, 0.38);
+      }
+    }
+
+    @keyframes roundTapFlash {
+      0% { transform: scale(0.9); box-shadow: 0 0 50px #00f5ff; }
+      60% { transform: scale(1.04); box-shadow: 0 0 36px #00ffa3; }
+      100% { transform: scale(1); }
+    }
+
     .fs-video-collapse {
       margin-top: 12px;
       border-radius: 16px;
@@ -182,7 +232,7 @@
     .fs-video-ratio {
       position: relative;
       width: 100%;
-      padding-top: 52%;
+      padding-top: 56.25%;
     }
 
     .fs-video-ratio iframe {
@@ -191,6 +241,18 @@
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    .yt-fallback-box {
+      display: none;
+      padding: 16px;
+      text-align: center;
+      background: rgba(8, 14, 24, 0.96);
+      border-top: 1px solid rgba(0, 245, 255, 0.2);
+    }
+
+    .yt-fallback-box.show {
+      display: block;
     }
 
     .fs-clock-panel {
@@ -213,60 +275,11 @@
       letter-spacing: -1px;
     }
 
-    .fs-rounds-panel {
-      background: rgba(10, 15, 24, 0.82);
-      border: 1.5px solid rgba(0, 255, 163, 0.28);
-      box-shadow: 0 0 32px rgba(0, 255, 163, 0.1);
-      border-radius: 28px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .fs-round-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      width: 100%;
-    }
-
-    .fs-round-btn {
-      width: 68px;
-      height: 68px;
-      border-radius: 22px;
-      font-size: 2rem;
-      font-weight: 800;
-      border: 1.5px solid var(--cyan-border);
-      background: rgba(0, 245, 255, 0.1);
-      color: var(--cyan-neon);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.18s var(--ios-bounce), background 0.2s ease;
-    }
-
-    .fs-round-btn:active {
-      transform: scale(0.9);
-    }
-
-    .fs-round-btn.plus {
-      background: linear-gradient(135deg, #00f5ff 0%, #00b8d4 100%);
-      color: #03070c;
-      box-shadow: 0 0 24px rgba(0, 245, 255, 0.45);
-    }
-
-    .fs-giant-round {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(3rem, 10vw, 4.6rem);
-      font-weight: 800;
-      color: var(--text-primary);
-      min-width: 100px;
-      text-align: center;
-      text-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+    .fs-giant-time.countdown-alert {
+      color: var(--warning);
+      text-shadow: 0 0 32px rgba(255, 184, 0, 0.8);
+      transform: scale(1.06);
+      transition: transform 0.15s ease, color 0.15s ease;
     }
 
     .island-pill-group {
@@ -321,12 +334,6 @@
       gap: 5px;
     }
 
-    @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Glassmorphism Cards & iOS Interactions */
     .glass-card {
       background: var(--bg-surface);
       backdrop-filter: blur(20px);
@@ -390,7 +397,6 @@
       border: 1px solid rgba(255, 59, 107, 0.35);
     }
 
-    /* Header & Coach Status */
     .header-grid {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -414,7 +420,6 @@
       margin-top: 2px;
     }
 
-    /* Selector de Semana / Progresión Procedural */
     .progression-banner {
       background: linear-gradient(135deg, rgba(0, 245, 255, 0.11) 0%, rgba(10, 16, 26, 0.9) 100%);
       border: 1px solid var(--cyan-border);
@@ -458,7 +463,6 @@
       border-left: 3px solid var(--cyan-neon);
     }
 
-    /* Navegación de Días (Horizontal Scroll estilo iOS) */
     .days-scroller {
       display: flex;
       gap: 10px;
@@ -508,7 +512,6 @@
       max-width: 110px;
     }
 
-    /* Barra de Progreso del Día */
     .day-header-card {
       margin-bottom: 16px;
       display: flex;
@@ -535,7 +538,6 @@
       transition: width 0.45s var(--ios-spring);
     }
 
-    /* Tarjetas de Ejercicios */
     .exercise-list {
       display: flex;
       flex-direction: column;
@@ -554,8 +556,27 @@
     }
 
     .exercise-card.completed-card {
-      border-color: rgba(0, 255, 163, 0.4);
-      background: rgba(8, 22, 20, 0.72);
+      border-color: #00d672;
+      border-width: 2px;
+      background: linear-gradient(145deg, rgba(0, 175, 92, 0.24) 0%, rgba(5, 28, 18, 0.92) 100%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 214, 114, 0.34);
+    }
+
+    .completed-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #02160c;
+      background: #00e676;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-left: 6px;
+      margin-bottom: 6px;
+      box-shadow: 0 0 14px rgba(0, 230, 118, 0.55);
     }
 
     .ex-top-row {
@@ -623,7 +644,6 @@
       color: var(--cyan-neon);
     }
 
-    /* Checkboxes de Rounds / Series estilo iOS */
     .sets-tracker-row {
       display: flex;
       flex-wrap: wrap;
@@ -639,6 +659,7 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
+      width: 100%;
     }
 
     .set-check-btn {
@@ -673,14 +694,13 @@
       gap: 8px;
     }
 
-    /* Bottom iOS Tab Bar */
     .ios-tab-bar {
       position: fixed;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 55;
-      background: rgba(10, 14, 22, 0.88);
+      background: rgba(10, 14, 22, 0.92);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border: 1px solid rgba(0, 245, 255, 0.24);
@@ -691,6 +711,13 @@
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
       width: calc(100% - 28px);
       max-width: 480px;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .ios-tab-bar.hidden-in-fullscreen {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(120%);
     }
 
     .tab-item {
@@ -716,14 +743,13 @@
       box-shadow: inset 0 0 12px rgba(0, 245, 255, 0.15);
     }
 
-    /* Modales estilo iOS Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      z-index: 100;
+      z-index: 160;
       display: none;
       align-items: center;
       justify-content: center;
@@ -791,7 +817,6 @@
       gap: 12px;
     }
 
-    /* Contenedor Responsivo de Video YouTube */
     .video-frame-wrapper {
       position: relative;
       width: 100%;
@@ -811,7 +836,6 @@
       border: 0;
     }
 
-    /* Vistas de Pestañas */
     .view-section {
       display: none;
       animation: viewFade 0.35s var(--ios-spring);
@@ -825,12 +849,18 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Stats & Charts */
     .biometric-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
+    }
+
+    .summary-period-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .stat-tile {
@@ -848,7 +878,47 @@
       margin: 4px 0;
     }
 
-    /* Toast Notification estilo iOS */
+    .progress-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 245, 255, 0.16);
+      background: rgba(0, 0, 0, 0.38);
+    }
+
+    .progress-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.82rem;
+    }
+
+    .progress-table th,
+    .progress-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .progress-table th {
+      color: var(--cyan-neon);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(0, 245, 255, 0.07);
+    }
+
+    .progress-table td {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-primary);
+    }
+
+    .progress-table td.note-cell {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-secondary);
+      max-width: 220px;
+    }
+
     .ios-toast {
       position: fixed;
       top: 76px;
@@ -875,16 +945,13 @@
   </style>
 </head>
 <body>
-  <!-- Partículas Ambientales y Orbes Cyan Neón -->
   <canvas id="particle-canvas"></canvas>
   <div class="ambient-orb orb-1"></div>
   <div class="ambient-orb orb-2"></div>
-
-  <!-- Toast Notificación estilo iOS -->
   <div id="ios-toast" class="ios-toast"></div>
 
   <div class="app-shell">
-    <!-- Dynamic Island Superior (Tocar para abrir Modo Entrenamiento Activo en Pantalla Completa) -->
+    <!-- Dynamic Island Superior -->
     <div class="dynamic-island-wrapper">
       <div class="dynamic-island" onclick="openFullscreenTimer()" title="Toca para abrir Modo Entrenamiento Activo en Pantalla Completa">
         <div class="island-compact-row">
@@ -907,9 +974,8 @@
       </div>
     </div>
 
-    <!-- VISTA PANTALLA COMPLETA (100vw x 100vh) TEMPORIZADOR, VIDEO, EJERCICIO ACTIVO Y ROUNDS -->
+    <!-- VISTA PANTALLA COMPLETA -->
     <div id="fullscreen-timer-overlay" class="fullscreen-timer-overlay">
-      <!-- Barra superior de pantalla completa -->
       <div style="display: flex; justify-content: space-between; align-items: center; max-width: 760px; width: 100%; margin: 0 auto 10px;">
         <div style="display: flex; align-items: center; gap: 10px;">
           <span class="pulse-dot" id="fs-pulse-dot"></span>
@@ -918,42 +984,54 @@
         <button type="button" class="ios-btn btn-ghost" style="padding: 9px 15px; border-color: var(--cyan-border);" onclick="closeFullscreenTimer()">✕ Cerrar</button>
       </div>
 
-      <!-- Escenario Central Gigante -->
       <div class="fs-center-stage">
-        <!-- Tarjeta del Ejercicio Activo + Video YouTube + Checks de Rondas -->
         <div class="fs-active-exercise-card">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap;">
             <span id="fs-ex-counter-badge" class="week-pill" style="font-size: 0.72rem; padding: 3px 10px;">Ejercicio 1 de 5 • Lunes</span>
             <div style="display: flex; gap: 6px;">
               <button type="button" class="ios-btn btn-ghost" style="padding: 6px 10px; font-size: 0.75rem;" onclick="navigateActiveExercise(-1)">◀ Ant.</button>
               <button type="button" class="ios-btn btn-ghost" style="padding: 6px 10px; font-size: 0.75rem;" onclick="navigateActiveExercise(1)">Sig. ▶</button>
-              <button type="button" id="fs-toggle-video-btn" class="ios-btn btn-ghost" style="padding: 6px 11px; font-size: 0.75rem; border-color: var(--cyan-neon); color: var(--cyan-neon);" onclick="toggleFullscreenVideo()">▶ Ver Video</button>
             </div>
           </div>
 
           <h2 id="fs-active-ex-name" style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">Jalón al pecho (Enfoque en anchura)</h2>
           <div id="fs-active-ex-meta" style="font-size: 0.82rem; color: var(--cyan-neon); font-weight: 600; margin-bottom: 12px;">
-            Espalda • 3 Series × 10-12 reps • Carga: 60 lb • Descanso: 90s
+            Espalda • 4 Series × 10-12 reps • Carga: 120 lb • Descanso: 90s
           </div>
 
-          <!-- Checks Interactivos de Rondas del Ejercicio Actual -->
           <div style="background: rgba(0, 0, 0, 0.36); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 12px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
-              <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.5px;">MARCA CADA RONDA FINALIZADA (INICIA DESCANSO):</span>
-              <span id="fs-ex-sets-status" style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--success); font-weight: 700;">0 / 3 Completadas</span>
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-secondary); cursor: pointer;">
+                <input type="checkbox" id="auto-start-rest" checked style="accent-color: var(--cyan-neon);">
+                Auto-iniciar descanso
+              </label>
+              <span id="fs-ex-sets-status" style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--success); font-weight: 700;">0 / 4 Completadas</span>
             </div>
             <div id="fs-active-ex-sets" class="set-checks-group"></div>
           </div>
 
-          <!-- Reproductor de YouTube Integrado dentro del Modo Entrenamiento Activo -->
-          <div id="fs-video-container" class="fs-video-collapse hidden">
+          <div id="fs-video-container" class="fs-video-collapse">
             <div class="fs-video-ratio">
-              <iframe id="fs-youtube-iframe" src="" title="Técnica del ejercicio" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe
+                id="fs-youtube-iframe"
+                src=""
+                title="Técnica del ejercicio"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div id="fs-yt-fallback" class="yt-fallback-box">
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px;">
+                Si el reproductor no aparece, abre el archivo desde un servidor local (por ejemplo <code>Live Server</code>) o reintenta aquí.
+              </p>
+              <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="ios-btn btn-ghost" onclick="retryFullscreenYoutube()">↻ Reintentar aquí</button>
+                <a id="fs-yt-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="ios-btn btn-cyan" style="text-decoration: none; font-size: 0.84rem;">Abrir en YouTube</a>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Panel del Cronómetro / Temporizador -->
         <div class="fs-clock-panel">
           <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
             <button type="button" class="ios-btn btn-ghost" id="mode-countdown-btn" style="padding: 8px 14px; font-size: 0.82rem; border-color: var(--cyan-neon); color: var(--cyan-neon);" onclick="setTimerMode('countdown')">⏳ Cuenta Regresiva</button>
@@ -962,19 +1040,16 @@
 
           <div id="fs-timer-display" class="fs-giant-time">01:30</div>
 
-          <!-- Ajuste rápido -10s / +10s -->
           <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 14px;">
             <button type="button" class="ios-btn btn-ghost" style="padding: 8px 16px; font-size: 0.88rem;" onclick="adjustTimerSeconds(-10)">−10s</button>
             <button type="button" class="ios-btn btn-ghost" style="padding: 8px 16px; font-size: 0.88rem;" onclick="adjustTimerSeconds(10)">+10s</button>
           </div>
 
-          <!-- Controles principales Play / Reinicio Total -->
           <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
             <button type="button" id="fs-timer-start-btn" class="ios-btn btn-cyan" style="padding: 14px 28px; font-size: 1.05rem; min-width: 155px;" onclick="toggleTimerRunning()">▶ Iniciar</button>
             <button type="button" class="ios-btn btn-danger" style="padding: 14px 22px; font-size: 0.98rem;" onclick="fullResetTimerAndRounds()">↺ Reiniciar Todo (0)</button>
           </div>
 
-          <!-- Presets rápidos + Tiempo Personalizado -->
           <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);">
             <button type="button" class="ios-btn btn-ghost" style="padding: 8px 12px; font-size: 0.82rem;" onclick="setCustomTimerSeconds(45)">45s</button>
             <button type="button" class="ios-btn btn-ghost" style="padding: 8px 12px; font-size: 0.82rem;" onclick="setCustomTimerSeconds(60)">60s</button>
@@ -989,30 +1064,9 @@
             </div>
           </div>
         </div>
-
-        <!-- Panel Gigante Contador de Rounds -->
-        <div class="fs-rounds-panel">
-          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-            <span style="font-size: 0.82rem; font-weight: 700; color: var(--success); letter-spacing: 0.8px;">CONTADOR DE ROUNDS / SERIES</span>
-            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--text-secondary); cursor: pointer;">
-              <input type="checkbox" id="auto-start-rest" checked style="accent-color: var(--cyan-neon);">
-              Auto-iniciar al marcar check
-            </label>
-          </div>
-
-          <div class="fs-round-controls">
-            <button type="button" class="fs-round-btn" onclick="changeGlobalRound(-1)" aria-label="Restar Round">−</button>
-            <div id="fs-round-val" class="fs-giant-round">0</div>
-            <button type="button" class="fs-round-btn plus" onclick="changeGlobalRound(1)" aria-label="Sumar Round">+</button>
-          </div>
-
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px;">
-            <button type="button" class="ios-btn btn-ghost" style="padding: 8px 14px; font-size: 0.8rem;" onclick="resetDayChecksAndCounters()">🧹 Limpiar Checks de la Rutina de Hoy</button>
-          </div>
-        </div>
       </div>
 
-      <div style="text-align: center; font-size: 0.76rem; color: var(--text-muted); max-width: 760px; margin: 10px auto 0;">
+      <div style="text-align: center; font-size: 0.76rem; color: var(--text-muted); max-width: 760px; margin: 14px auto 0;">
         Al marcar todas las rondas de un ejercicio, avanzarás automáticamente al siguiente ejercicio del día.
       </div>
     </div>
@@ -1021,7 +1075,7 @@
     <header class="header-grid">
       <div>
         <h1 class="brand-title">YasmaStark Training OS</h1>
-        <p class="brand-sub">Sistema Procedural de Hipertrofia • Perfil Activo: <strong id="header-weight-badge" style="color: var(--cyan-neon); cursor: pointer; text-decoration: underline;" onclick="openInitialBiometricModal()" title="Toca para editar peso y medidas iniciales">230 lb ✎</strong></p>
+        <p class="brand-sub">Sistema Procedural de Hipertrofia (Lun–Vie) • Perfil Activo: <strong id="header-weight-badge" style="color: var(--cyan-neon); cursor: pointer; text-decoration: underline;" onclick="openInitialBiometricModal()" title="Toca para editar peso y medidas iniciales">230 lb ✎</strong></p>
       </div>
       <div style="display: flex; gap: 8px;">
         <button class="ios-btn btn-ghost" style="padding: 9px 12px; font-size: 0.8rem;" onclick="exportDataJSON()" title="Exportar respaldo">⬇ Respaldo</button>
@@ -1034,7 +1088,6 @@
 
     <!-- VISTA 1: RUTINA Y PROGRESIÓN PROCEDURAL -->
     <main id="view-workout" class="view-section active">
-      <!-- Motor Médico-Deportivo de Progresión -->
       <section class="progression-banner">
         <div class="prog-top">
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -1051,10 +1104,8 @@
         </div>
       </section>
 
-      <!-- Selector de Días (Lunes a Domingo) -->
       <nav id="days-scroller" class="days-scroller" aria-label="Días de entrenamiento"></nav>
 
-      <!-- Cabecera del Día Seleccionado y Progreso -->
       <section class="glass-card day-header-card">
         <div style="flex: 1; min-width: 240px;">
           <h2 id="selected-day-title" style="font-size: 1.2rem; font-weight: 800;">Lunes — Espalda, Hombro Posterior y Bíceps</h2>
@@ -1073,7 +1124,6 @@
         </div>
       </section>
 
-      <!-- Lista de Ejercicios del Día -->
       <section id="exercise-list" class="exercise-list"></section>
     </main>
 
@@ -1083,7 +1133,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
           <div>
             <h2 style="font-size: 1.25rem; font-weight: 800;">Perfil Biométrico y Evolución</h2>
-            <p style="font-size: 0.82rem; color: var(--text-secondary);">Edita tus medidas iniciales o registra nuevos avances para ajustar tus cargas.</p>
+            <p style="font-size: 0.82rem; color: var(--text-secondary);">Resumen acumulado por día, semana, mes y año + tabla completa de avances.</p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button class="ios-btn btn-ghost" style="border-color: var(--cyan-border); color: var(--cyan-neon);" onclick="openInitialBiometricModal()">✎ Editar Datos Iniciales</button>
@@ -1093,7 +1143,8 @@
 
         <div class="biometric-grid" id="biometric-summary-grid"></div>
 
-        <!-- Gráfico Canvas Neon de Evolución de Peso -->
+        <div class="summary-period-grid" id="period-summary-grid"></div>
+
         <div style="background: rgba(0, 0, 0, 0.42); border: 1px solid rgba(0, 245, 255, 0.16); border-radius: 20px; padding: 16px; margin-top: 12px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
             <span style="font-size: 0.85rem; font-weight: 700; color: var(--cyan-neon);">📈 Curva de Evolución Corporal (lb)</span>
@@ -1103,7 +1154,28 @@
         </div>
       </div>
 
-      <!-- Historial de Registros -->
+      <div class="glass-card" style="margin-bottom: 18px;">
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 12px;">📋 Tabla General de Avances (Día / Semana / Mes / Año)</h3>
+        <div class="progress-table-wrap">
+          <table class="progress-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Semana</th>
+                <th>Rondas / Series</th>
+                <th>Peso (lb)</th>
+                <th>Pecho</th>
+                <th>Cintura</th>
+                <th>Brazo</th>
+                <th>Pierna</th>
+                <th>Nota / Avance</th>
+              </tr>
+            </thead>
+            <tbody id="progress-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="glass-card">
         <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 12px;">Historial de Evaluaciones</h3>
         <div id="biometric-history-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
@@ -1115,21 +1187,21 @@
       <div class="glass-card" style="margin-bottom: 16px;">
         <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--cyan-neon); margin-bottom: 8px;">🩺 Protocolo Médico-Deportivo Personalizado</h2>
         <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
-          Diseñado específicamente para tu estructura de <strong>Frecuencia 2 (6 días)</strong>, alternando prioridades musculares sin sobrecargar el sistema nervioso central ni las articulaciones.
+          Diseñado para tu estructura de <strong>5 días de trabajo (Lunes a Viernes)</strong> con <strong>Sábado y Domingo de recuperación activa</strong>, alternando prioridades musculares sin sobrecargar el sistema nervioso ni las articulaciones.
         </p>
 
         <div style="display: grid; gap: 12px;">
           <div class="medical-note">
             <strong>1. Doble Progresión Segura (Primero Reps, Luego Peso):</strong><br>
-            Antes de subir peso en un ejercicio, el algoritmo te pedirá dominar el rango superior de repeticiones (ej. pasar de 10 a 12 reps limpias). Solo entonces añadirá microcargas (+2.5 a +5 lb).
+            Antes de subir peso en un ejercicio, domina el rango superior de repeticiones (ej. pasar de 10 a 12 reps limpias). Solo entonces añade microcargas (+2.5 a +5 lb).
           </div>
           <div class="medical-note" style="border-left-color: var(--success);">
-            <strong>2. Alternancia Inteligente de Enfoque (Lunes/Martes vs Jueves/Viernes):</strong><br>
-            El <strong>Lunes</strong> priorizas Espalda (mayor volumen) y mantienes Bíceps; el <strong>Jueves</strong> inviertes el estímulo para atacar las 3 porciones del Bíceps (cabeza larga, corta y braquial) sin fatiga previa excesiva. Lo mismo ocurre entre <strong>Martes (Pecho)</strong> y <strong>Viernes (Tríceps)</strong>.
+            <strong>2. Distribución Lunes–Viernes + Fin de Semana Libre:</strong><br>
+            <strong>Lunes:</strong> Espalda/Post/Bíceps • <strong>Martes:</strong> Pecho/Tríceps/Core • <strong>Miércoles:</strong> Pierna completa/Hombro/Trapecio • <strong>Jueves:</strong> Brazos (3 cabezas) + Torso mantenimiento • <strong>Viernes:</strong> Pierna variación + Hombro/Trapecio/Core • <strong>Sábado–Domingo:</strong> Descanso y movilidad.
           </div>
           <div class="medical-note" style="border-left-color: var(--warning);">
             <strong>3. Semana de Descarga Automática (Cada 4ª Semana):</strong><br>
-            Cada 4 semanas el sistema reduce ligeramente el volumen para permitir que tendones, ligamentos y articulaciones se recuperen al 100%, evitando lesiones y estancamientos.
+            Cada 4 semanas el sistema reduce ligeramente el volumen para permitir que tendones, ligamentos y articulaciones se recuperen al 100%.
           </div>
         </div>
 
@@ -1142,7 +1214,7 @@
   </div>
 
   <!-- Barra de Navegación Inferior estilo iOS -->
-  <nav class="ios-tab-bar">
+  <nav id="main-tab-bar" class="ios-tab-bar">
     <button class="tab-item active" id="tab-workout" onclick="switchMainTab('workout')">
       <span style="font-size: 1.15rem;">⚡</span>
       <span>Rutina</span>
@@ -1157,7 +1229,7 @@
     </button>
   </nav>
 
-  <!-- MODAL 1: REPRODUCTOR DE YOUTUBE INTEGRADO + EDITOR DE ENLACE -->
+  <!-- MODAL 1: VIDEO -->
   <div id="video-modal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'video-modal')">
     <div class="modal-sheet" style="max-width: 680px;">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
@@ -1174,7 +1246,6 @@
 
       <p id="video-modal-tips" style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px;"></p>
 
-      <!-- Cambiar Link de YouTube directamente -->
       <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 12px;">
         <label class="form-label" style="color: var(--cyan-neon);">🔗 Cambiar enlace de YouTube para este ejercicio:</label>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -1224,7 +1295,7 @@
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label">Peso / Carga (lb o texto)</label>
-            <input type="text" id="edit-ex-weight" class="ios-input" placeholder="Ej: 60 lb" required>
+            <input type="text" id="edit-ex-weight" class="ios-input" placeholder="Ej: 120 lb" required>
           </div>
           <div class="form-group">
             <label class="form-label">Descanso (segundos)</label>
@@ -1253,7 +1324,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: REGISTRAR DATOS BIOMÉTRICOS (O EDITAR INICIALES) -->
+  <!-- MODAL 3: BIOMETRÍA -->
   <div id="biometric-modal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'biometric-modal')">
     <div class="modal-sheet">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
@@ -1314,7 +1385,7 @@
     <div class="modal-sheet" style="max-width: 420px; text-align: center;">
       <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 10px;">¿Restaurar rutina inicial?</h3>
       <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 18px;">
-        Volverás a la Semana 1 con tus pesos base originales. Se recomienda exportar un respaldo antes si hiciste cambios personalizados.
+        Volverás a la Semana 1 (Lunes a Viernes) con tus pesos base originales.
       </p>
       <div style="display: flex; justify-content: center; gap: 10px;">
         <button class="ios-btn btn-ghost" onclick="closeModal('reset-confirm-modal')">Cancelar</button>
@@ -1324,10 +1395,7 @@
   </div>
 
   <script>
-    /* =========================================================================
-       1. DATOS INICIALES: TU RUTINA EXACTA DE 6 DÍAS (FRECUENCIA 2)
-       ========================================================================= */
-    const STORAGE_KEY = 'yasmastark_training_os_v3';
+    const STORAGE_KEY = 'yasmastark_training_os_v5_mon_fri';
 
     const DEFAULT_ROUTINE_DAYS = [
       {
@@ -1337,66 +1405,11 @@
         title: 'Lunes — Espalda, Hombro Posterior y Bíceps',
         subtitle: 'Enfoque Principal: Espalda (Anchura y Densidad) • Hombro Posterior y Bíceps de complemento',
         exercises: [
-          {
-            id: 'lun_1',
-            name: 'Jalón al pecho (Enfoque en anchura)',
-            muscle: 'Espalda • Dorsal Ancho',
-            sets: 4,
-            reps: '10-12',
-            baseWeight: 120,
-            weightUnit: 'lb',
-            rest: 90,
-            ytUrl: 'https://www.youtube.com/watch?v=CAwf7n6Luuc',
-            notes: 'Agarre ligeramente más abierto que los hombros; lleva los codos hacia tus caderas sin balancear el torso.'
-          },
-          {
-            id: 'lun_2',
-            name: 'Remo en polea baja o máquina (Densidad)',
-            muscle: 'Espalda Media • Romboides',
-            sets: 4,
-            reps: '10-12',
-            baseWeight: 110,
-            weightUnit: 'lb',
-            rest: 90,
-            ytUrl: 'https://www.youtube.com/watch?v=GZbfZ033f74',
-            notes: 'Retrae escápulas 1 segundo al final de cada repetición y estira por completo al regresar.'
-          },
-          {
-            id: 'lun_3',
-            name: 'Pullover en polea alta con cuerda',
-            muscle: 'Espalda • Aislamiento Dorsal',
-            sets: 3,
-            reps: '12-15',
-            baseWeight: 50,
-            weightUnit: 'lb',
-            rest: 75,
-            ytUrl: 'https://www.youtube.com/watch?v=lueEJGjTuPQ',
-            notes: 'Mantén los codos semifijos y siente el estiramiento profundo arriba antes de bajar.'
-          },
-          {
-            id: 'lun_4',
-            name: 'Pájaros en máquina (Reverse Pec Deck)',
-            muscle: 'Hombro Posterior',
-            sets: 3,
-            reps: '12-15',
-            baseWeight: 65,
-            weightUnit: 'lb',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=5YK4bgzXDp0',
-            notes: 'Empuja hacia afuera sin juntar en exceso las escápulas para aislar el deltoides posterior.'
-          },
-          {
-            id: 'lun_5',
-            name: 'Curl con barra Z de pie',
-            muscle: 'Bíceps • Trabajo General',
-            sets: 3,
-            reps: '10-12',
-            baseWeight: 55,
-            weightUnit: 'lb',
-            rest: 75,
-            ytUrl: 'https://www.youtube.com/watch?v=kwG2ipFRgfo',
-            notes: 'Codos pegados a los costados, fase negativa controlada de 2 segundos.'
-          }
+          { id: 'lun_1', name: 'Jalón al pecho (Enfoque en anchura)', muscle: 'Espalda • Dorsal Ancho', sets: 4, reps: '10-12', baseWeight: 120, weightUnit: 'lb', rest: 90, ytUrl: 'https://www.youtube.com/watch?v=CAwf7n6Luuc', notes: 'Agarre ligeramente más abierto que los hombros; lleva los codos hacia tus caderas sin balancear el torso.' },
+          { id: 'lun_2', name: 'Remo en polea baja o máquina (Densidad)', muscle: 'Espalda Media • Romboides', sets: 4, reps: '10-12', baseWeight: 110, weightUnit: 'lb', rest: 90, ytUrl: 'https://www.youtube.com/watch?v=GZbfZ033f74', notes: 'Retrae escápulas 1 segundo al final de cada repetición y estira por completo al regresar.' },
+          { id: 'lun_3', name: 'Pullover en polea alta con cuerda', muscle: 'Espalda • Aislamiento Dorsal', sets: 3, reps: '12-15', baseWeight: 50, weightUnit: 'lb', rest: 75, ytUrl: 'https://www.youtube.com/watch?v=lueEJGjTuPQ', notes: 'Mantén los codos semifijos y siente el estiramiento profundo arriba antes de bajar.' },
+          { id: 'lun_4', name: 'Pájaros en máquina (Reverse Pec Deck)', muscle: 'Hombro Posterior', sets: 3, reps: '12-15', baseWeight: 65, weightUnit: 'lb', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=5YK4bgzXDp0', notes: 'Empuja hacia afuera sin juntar en exceso las escápulas para aislar el deltoides posterior.' },
+          { id: 'lun_5', name: 'Curl con barra Z de pie', muscle: 'Bíceps • Trabajo General', sets: 3, reps: '10-12', baseWeight: 55, weightUnit: 'lb', rest: 75, ytUrl: 'https://www.youtube.com/watch?v=kwG2ipFRgfo', notes: 'Codos pegados a los costados, fase negativa controlada de 2 segundos.' }
         ]
       },
       {
@@ -1406,67 +1419,11 @@
         title: 'Martes — Pecho, Tríceps y Abdomen',
         subtitle: 'Enfoque Principal: Pectoral Completo • Tríceps y Abdomen de complemento',
         exercises: [
-          {
-            id: 'mar_1',
-            name: 'Press de banca plano con barra o mancuernas',
-            muscle: 'Pecho • Pectoral Medio',
-            sets: 4,
-            reps: '8-10',
-            baseWeight: 135,
-            weightUnit: 'lb',
-            rest: 105,
-            ytUrl: 'https://www.youtube.com/watch?v=rT7DgCr-3pg',
-            notes: 'Retracción escapular firme, pies anclados al suelo y recorrido controlado.'
-          },
-          {
-            id: 'mar_2',
-            name: 'Press inclinado con mancuernas (30°)',
-            muscle: 'Pecho • Haz Clavicular',
-            sets: 4,
-            reps: '10-12',
-            baseWeight: 50,
-            weightUnit: 'lb c/u',
-            rest: 90,
-            ytUrl: 'https://www.youtube.com/watch?v=8iPEnn-ltC8',
-            notes: 'Evita chocar las mancuernas arriba; mantén tensión constante en el pectoral superior.'
-          },
-          {
-            id: 'mar_3',
-            name: 'Aperturas / Cruces en polea (Crossover)',
-            muscle: 'Pecho • Aislamiento',
-            sets: 3,
-            reps: '12-15',
-            baseWeight: 35,
-            weightUnit: 'lb c/lado',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=taI4XduLpTk',
-            notes: 'Ligera flexión de codos y aprieta 1 segundo en el centro.'
-          },
-          {
-            id: 'mar_4',
-            name: 'Extensión de tríceps en polea alta con cuerda',
-            muscle: 'Tríceps • Mantenimiento',
-            sets: 3,
-            reps: '12-15',
-            baseWeight: 45,
-            weightUnit: 'lb',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=vB5OHsJ3EME',
-            notes: 'Separa las puntas de la cuerda abajo bloqueando el codo suavemente.'
-          },
-          {
-            id: 'mar_5',
-            name: 'Elevación de piernas colgado o en silla romana',
-            muscle: 'Abdomen • Recto Abdominal',
-            sets: 3,
-            reps: '12-15',
-            baseWeight: 0,
-            isBodyweight: true,
-            weightUnit: 'Peso corporal',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=hdng3Nm1x_E',
-            notes: 'Enrolla la pelvis hacia arriba al subir para activar el abdomen y no solo los flexores de cadera.'
-          }
+          { id: 'mar_1', name: 'Press de banca plano con barra o mancuernas', muscle: 'Pecho • Pectoral Medio', sets: 4, reps: '8-10', baseWeight: 135, weightUnit: 'lb', rest: 105, ytUrl: 'https://www.youtube.com/watch?v=rT7DgCr-3pg', notes: 'Retracción escapular firme, pies anclados al suelo y recorrido controlado.' },
+          { id: 'mar_2', name: 'Press inclinado con mancuernas (30°)', muscle: 'Pecho • Haz Clavicular', sets: 4, reps: '10-12', baseWeight: 50, weightUnit: 'lb c/u', rest: 90, ytUrl: 'https://www.youtube.com/watch?v=8iPEnn-ltC8', notes: 'Evita chocar las mancuernas arriba; mantén tensión constante en el pectoral superior.' },
+          { id: 'mar_3', name: 'Aperturas / Cruces en polea (Crossover)', muscle: 'Pecho • Aislamiento', sets: 3, reps: '12-15', baseWeight: 35, weightUnit: 'lb c/lado', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=taI4XduLpTk', notes: 'Ligera flexión de codos y aprieta 1 segundo en el centro.' },
+          { id: 'mar_4', name: 'Extensión de tríceps en polea alta con cuerda', muscle: 'Tríceps • Mantenimiento', sets: 3, reps: '12-15', baseWeight: 45, weightUnit: 'lb', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=vB5OHsJ3EME', notes: 'Separa las puntas de la cuerda abajo bloqueando el codo suavemente.' },
+          { id: 'mar_5', name: 'Elevación de piernas colgado o en silla romana', muscle: 'Abdomen • Recto Abdominal', sets: 3, reps: '12-15', baseWeight: 0, isBodyweight: true, weightUnit: 'Peso corporal', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=hdng3Nm1x_E', notes: 'Enrolla la pelvis hacia arriba al subir para activar el abdomen y no solo los flexores de cadera.' }
         ]
       },
       {
@@ -1476,315 +1433,76 @@
         title: 'Miércoles — Pierna Completa, Gemelos, Hombro (Frontal/Lateral) y Trapecio',
         subtitle: 'Enfoque: Tren Inferior Completo + Deltoides Anterior/Lateral y Trapecio',
         exercises: [
-          {
-            id: 'mie_1',
-            name: 'Sentadilla libre o Prensa inclinada 45°',
-            muscle: 'Pierna • Cuádriceps y Glúteo',
-            sets: 4,
-            reps: '8-10',
-            baseWeight: 180,
-            weightUnit: 'lb',
-            rest: 120,
-            ytUrl: 'https://www.youtube.com/watch?v=IZxyjW7MPJQ',
-            notes: 'Rodillas alineadas con la punta de los pies, profundidad controlada sin despegar el lumbar.'
-          },
-          {
-            id: 'mie_2',
-            name: 'Peso muerto rumano o Curl femoral tumbado',
-            muscle: 'Pierna • Isquiosurales',
-            sets: 3,
-            reps: '10-12',
-            baseWeight: 110,
-            weightUnit: 'lb',
-            rest: 90,
-            ytUrl: 'https://www.youtube.com/watch?v=JCXUYuzwNrM',
-            notes: 'Cadera hacia atrás manteniendo espalda neutra y tensión en la parte posterior del muslo.'
-          },
-          {
-            id: 'mie_3',
-            name: 'Extensión de cuádriceps en máquina',
-            muscle: 'Pierna • Cuádriceps',
-            sets: 3,
-            reps: '12-15',
-            baseWeight: 90,
-            weightUnit: 'lb',
-            rest: 75,
-            ytUrl: 'https://www.youtube.com/watch?v=YyvSfVjQeL0',
-            notes: 'Pausa de 1 segundo arriba y bajada lenta.'
-          },
-          {
-            id: 'mie_4',
-            name: 'Elevación de talones de pie (Gemelos)',
-            muscle: 'Pierna • Gemelos / Sóleo',
-            sets: 4,
-            reps: '15-20',
-            baseWeight: 100,
-            weightUnit: 'lb',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=-M4-G8p8fmc',
-            notes: 'Estiramiento completo abajo (2s) y contracción máxima arriba.'
-          },
-          {
-            id: 'mie_5',
-            name: 'Press militar con mancuernas sentado',
-            muscle: 'Hombro • Deltoides Frontal',
-            sets: 3,
-            reps: '10-12',
-            baseWeight: 40,
-            weightUnit: 'lb c/u',
-            rest: 90,
-            ytUrl: 'https://www.youtube.com/watch?v=qEwKCR5JCog',
-            notes: 'Codos ligeramente adelantados (plano escapular) para proteger el manguito rotador.'
-          },
-          {
-            id: 'mie_6',
-            name: 'Elevaciones laterales con mancuernas + Encogimientos',
-            muscle: 'Hombro Lateral y Trapecio',
-            sets: 3,
-            reps: '12-15',
-            baseWeight: 20,
-            weightUnit: 'lb c/u',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=3VcKaXpzqRo',
-            notes: 'Sube guiando con los codos hasta la altura de los hombros sin balancearte.'
-          }
+          { id: 'mie_1', name: 'Sentadilla libre o Prensa inclinada 45°', muscle: 'Pierna • Cuádriceps y Glúteo', sets: 4, reps: '8-10', baseWeight: 180, weightUnit: 'lb', rest: 120, ytUrl: 'https://www.youtube.com/watch?v=IZxyjW7MPJQ', notes: 'Rodillas alineadas con la punta de los pies, profundidad controlada sin despegar el lumbar.' },
+          { id: 'mie_2', name: 'Peso muerto rumano o Curl femoral tumbado', muscle: 'Pierna • Isquiosurales', sets: 3, reps: '10-12', baseWeight: 110, weightUnit: 'lb', rest: 90, ytUrl: 'https://www.youtube.com/watch?v=JCXUYuzwNrM', notes: 'Cadera hacia atrás manteniendo espalda neutra y tensión en la parte posterior del muslo.' },
+          { id: 'mie_3', name: 'Extensión de cuádriceps en máquina', muscle: 'Pierna • Cuádriceps', sets: 3, reps: '12-15', baseWeight: 90, weightUnit: 'lb', rest: 75, ytUrl: 'https://www.youtube.com/watch?v=YyvSfVjQeL0', notes: 'Pausa de 1 segundo arriba y bajada lenta.' },
+          { id: 'mie_4', name: 'Elevación de talones de pie (Gemelos)', muscle: 'Pierna • Gemelos / Sóleo', sets: 4, reps: '15-20', baseWeight: 100, weightUnit: 'lb', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=-M4-G8p8fmc', notes: 'Estiramiento completo abajo (2s) y contracción máxima arriba.' },
+          { id: 'mie_5', name: 'Press militar con mancuernas sentado', muscle: 'Hombro • Deltoides Frontal', sets: 3, reps: '10-12', baseWeight: 40, weightUnit: 'lb c/u', rest: 90, ytUrl: 'https://www.youtube.com/watch?v=qEwKCR5JCog', notes: 'Codos ligeramente adelantados (plano escapular) para proteger el manguito rotador.' },
+          { id: 'mie_6', name: 'Elevaciones laterales con mancuernas + Encogimientos', muscle: 'Hombro Lateral y Trapecio', sets: 3, reps: '12-15', baseWeight: 20, weightUnit: 'lb c/u', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=3VcKaXpzqRo', notes: 'Sube guiando con los codos hasta la altura de los hombros sin balancearte.' }
         ]
       },
       {
         id: 'jueves',
         name: 'Jueves',
-        shortFocus: 'Bíceps Pro + Espalda',
-        title: 'Jueves — Espalda, Hombro Posterior y Bíceps Completo',
-        subtitle: 'Enfoque Principal: Las 3 Cabezas del Bíceps • Espalda y Hombro Posterior de mantenimiento',
+        shortFocus: 'Brazos 3D + Torso',
+        title: 'Jueves — Brazos Completos (Bíceps y Tríceps) + Torso Mantenimiento',
+        subtitle: 'Enfoque Principal: 3 Cabezas de Bíceps y Tríceps • Espalda/Pecho de mantenimiento',
         exercises: [
-          {
-            id: 'jue_1',
-            name: 'Jalón agarre neutro o supino estrecho',
-            muscle: 'Espalda • Mantenimiento',
-            sets: 3,
-            reps: '10-12',
-            baseWeight: 115,
-            weightUnit: 'lb',
-            rest: 90,
-            ytUrl: 'https://www.youtube.com/watch?v=ecRF8ERf2q4',
-            notes: 'Volumen moderado para mantener estímulo dorsal sin agotar el sistema nervioso.'
-          },
-          {
-            id: 'jue_2',
-            name: 'Face Pulls en polea alta con cuerda',
-            muscle: 'Hombro Posterior • Salud Articular',
-            sets: 3,
-            reps: '15',
-            baseWeight: 40,
-            weightUnit: 'lb',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=rep-qVOkqgk',
-            notes: 'Lleva la cuerda hacia la frente separando las manos y rotando externamente los hombros.'
-          },
-          {
-            id: 'jue_3',
-            name: 'Curl inclinado con mancuernas (Cabeza Larga)',
-            muscle: 'Bíceps • Cabeza Larga (Pico)',
-            sets: 3,
-            reps: '10-12',
-            baseWeight: 25,
-            weightUnit: 'lb c/u',
-            rest: 75,
-            ytUrl: 'https://www.youtube.com/watch?v=soxrZlIl35U',
-            notes: 'Banco a 45-60°; deja los codos detrás del torso para estirar al máximo la cabeza larga.'
-          },
-          {
-            id: 'jue_4',
-            name: 'Curl predicador o Curl araña (Cabeza Corta)',
-            muscle: 'Bíceps • Cabeza Corta (Grosor)',
-            sets: 3,
-            reps: '10-12',
-            baseWeight: 45,
-            weightUnit: 'lb',
-            rest: 75,
-            ytUrl: 'https://www.youtube.com/watch?v=fIWP-FRFNU0',
-            notes: 'Codos por delante del cuerpo para aislar la porción interna del bíceps.'
-          },
-          {
-            id: 'jue_5',
-            name: 'Curl martillo con mancuernas o cuerda',
-            muscle: 'Bíceps • Braquial y Braquiorradial',
-            sets: 3,
-            reps: '12',
-            baseWeight: 30,
-            weightUnit: 'lb c/u',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=zC3nLlEvin4',
-            notes: 'Agarre neutro firme durante todo el recorrido.'
-          }
+          { id: 'jue_1', name: 'Jalón agarre neutro o supino estrecho', muscle: 'Espalda • Mantenimiento', sets: 3, reps: '10-12', baseWeight: 115, weightUnit: 'lb', rest: 90, ytUrl: 'https://www.youtube.com/watch?v=ecRF8ERf2q4', notes: 'Volumen moderado para mantener estímulo dorsal sin agotar el sistema nervioso.' },
+          { id: 'jue_2', name: 'Face Pulls en polea alta con cuerda', muscle: 'Hombro Posterior • Salud Articular', sets: 3, reps: '15', baseWeight: 40, weightUnit: 'lb', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=rep-qVOkqgk', notes: 'Lleva la cuerda hacia la frente separando las manos y rotando externamente los hombros.' },
+          { id: 'jue_3', name: 'Curl inclinado con mancuernas (Cabeza Larga)', muscle: 'Bíceps • Cabeza Larga (Pico)', sets: 3, reps: '10-12', baseWeight: 25, weightUnit: 'lb c/u', rest: 75, ytUrl: 'https://www.youtube.com/watch?v=soxrZlIl35U', notes: 'Banco a 45-60°; deja los codos detrás del torso para estirar al máximo la cabeza larga.' },
+          { id: 'jue_4', name: 'Curl predicador o Curl araña (Cabeza Corta)', muscle: 'Bíceps • Cabeza Corta (Grosor)', sets: 3, reps: '10-12', baseWeight: 45, weightUnit: 'lb', rest: 75, ytUrl: 'https://www.youtube.com/watch?v=fIWP-FRFNU0', notes: 'Codos por delante del cuerpo para aislar la porción interna del bíceps.' },
+          { id: 'jue_5', name: 'Curl martillo con mancuernas o cuerda', muscle: 'Bíceps • Braquial y Braquiorradial', sets: 3, reps: '12', baseWeight: 30, weightUnit: 'lb c/u', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=zC3nLlEvin4', notes: 'Agarre neutro firme durante todo el recorrido.' },
+          { id: 'jue_6', name: 'Extensión tras nuca en polea o copa (Cabeza Larga)', muscle: 'Tríceps • Cabeza Larga', sets: 3, reps: '10-12', baseWeight: 45, weightUnit: 'lb', rest: 75, ytUrl: 'https://www.youtube.com/watch?v=YbX7Wd8jQ-Q', notes: 'Brazos elevados sobre la cabeza para lograr máximo estiramiento de la cabeza larga.' },
+          { id: 'jue_7', name: 'Press francés con barra Z (Cabeza Lateral y Medial)', muscle: 'Tríceps • Cabeza Lateral', sets: 3, reps: '10-12', baseWeight: 50, weightUnit: 'lb', rest: 75, ytUrl: 'https://www.youtube.com/watch?v=d_KZxkY_0cM', notes: 'Baja la barra detrás de la línea de la frente manteniendo los codos apuntando arriba.' }
         ]
       },
       {
         id: 'viernes',
         name: 'Viernes',
-        shortFocus: 'Tríceps Pro + Pecho',
-        title: 'Viernes — Pecho, Tríceps Completo y Abdomen',
-        subtitle: 'Enfoque Principal: Las 3 Cabezas del Tríceps • Pecho de mantenimiento + Core',
+        shortFocus: 'Pierna 2 + Hombro/Core',
+        title: 'Viernes — Pierna Variación Unilateral, Gemelos, Hombro y Core',
+        subtitle: 'Enfoque: Segunda sesión de Tren Inferior + Deltoides Lateral/Trapecio + Core',
         exercises: [
-          {
-            id: 'vie_1',
-            name: 'Press inclinado en máquina Smith o mancuernas',
-            muscle: 'Pecho • Mantenimiento',
-            sets: 3,
-            reps: '10-12',
-            baseWeight: 115,
-            weightUnit: 'lb',
-            rest: 90,
-            ytUrl: 'https://www.youtube.com/watch?v=8iPEnn-ltC8',
-            notes: 'Estímulo limpio de pectoral sin llegar al fallo absoluto para reservar energía al tríceps.'
-          },
-          {
-            id: 'vie_2',
-            name: 'Extensión tras nuca en polea o copa (Cabeza Larga)',
-            muscle: 'Tríceps • Cabeza Larga',
-            sets: 3,
-            reps: '10-12',
-            baseWeight: 45,
-            weightUnit: 'lb',
-            rest: 75,
-            ytUrl: 'https://www.youtube.com/watch?v=YbX7Wd8jQ-Q',
-            notes: 'Brazos elevados sobre la cabeza para lograr máximo estiramiento de la cabeza larga.'
-          },
-          {
-            id: 'vie_3',
-            name: 'Press francés con barra Z (Cabeza Lateral y Medial)',
-            muscle: 'Tríceps • Cabeza Lateral',
-            sets: 3,
-            reps: '10-12',
-            baseWeight: 50,
-            weightUnit: 'lb',
-            rest: 75,
-            ytUrl: 'https://www.youtube.com/watch?v=d_KZxkY_0cM',
-            notes: 'Baja la barra detrás de la línea de la frente manteniendo los codos apuntando arriba.'
-          },
-          {
-            id: 'vie_4',
-            name: 'Extensión en polea con barra recta o agarre inverso',
-            muscle: 'Tríceps • Cabeza Medial',
-            sets: 3,
-            reps: '12-15',
-            baseWeight: 45,
-            weightUnit: 'lb',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=2-LAMcpzODU',
-            notes: 'Contracción máxima en el punto inferior.'
-          },
-          {
-            id: 'vie_5',
-            name: 'Plancha abdominal isométrica (Core)',
-            muscle: 'Abdomen • Estabilidad Central',
-            sets: 3,
-            reps: '45-60 seg',
-            baseWeight: 0,
-            isBodyweight: true,
-            weightUnit: 'Tiempo',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=pSHjTRCQxIw',
-            notes: 'Contrae glúteos y abdomen manteniendo línea recta de cabeza a talones.'
-          }
+          { id: 'vie_1', name: 'Press inclinado en máquina Smith o mancuernas', muscle: 'Pecho • Mantenimiento', sets: 3, reps: '10-12', baseWeight: 115, weightUnit: 'lb', rest: 90, ytUrl: 'https://www.youtube.com/watch?v=8iPEnn-ltC8', notes: 'Estímulo limpio de pectoral sin llegar al fallo absoluto para cerrar la semana.' },
+          { id: 'vie_2', name: 'Zancadas con mancuernas o Sentadilla Búlgara', muscle: 'Pierna • Unilateral Cuádriceps/Glúteo', sets: 3, reps: '10 c/pierna', baseWeight: 35, weightUnit: 'lb c/u', rest: 90, ytUrl: 'https://www.youtube.com/watch?v=2C-uNgKwPLE', notes: 'Paso amplio y descenso vertical controlado.' },
+          { id: 'vie_3', name: 'Curl femoral sentado o Peso muerto con mancuernas', muscle: 'Pierna • Isquiosurales', sets: 3, reps: '12', baseWeight: 85, weightUnit: 'lb', rest: 75, ytUrl: 'https://www.youtube.com/watch?v=ELOCsoDSmrg', notes: 'Controla el retorno sin soltar la tensión.' },
+          { id: 'vie_4', name: 'Elevación de talones sentado (Sóleo)', muscle: 'Pierna • Gemelos', sets: 4, reps: '15-20', baseWeight: 80, weightUnit: 'lb', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=JbyjNymZOt0', notes: 'Trabaja con rodilla flexionada para enfatizar el sóleo.' },
+          { id: 'vie_5', name: 'Elevaciones laterales en polea baja', muscle: 'Hombro • Deltoides Lateral', sets: 4, reps: '12-15', baseWeight: 15, weightUnit: 'lb', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=PPrzBWZDOhA', notes: 'Tensión constante desde el inicio del movimiento.' },
+          { id: 'vie_6', name: 'Encogimientos de hombros con mancuernas (Trapecio)', muscle: 'Trapecio Superior', sets: 3, reps: '12-15', baseWeight: 60, weightUnit: 'lb c/u', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=cJRVVxmytaM', notes: 'Eleva los hombros hacia las orejas sin rotarlos y sostén 1 segundo arriba.' },
+          { id: 'vie_7', name: 'Plancha abdominal isométrica (Core)', muscle: 'Abdomen • Estabilidad Central', sets: 3, reps: '45-60 seg', baseWeight: 0, isBodyweight: true, weightUnit: 'Tiempo', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=pSHjTRCQxIw', notes: 'Contrae glúteos y abdomen manteniendo línea recta de cabeza a talones.' }
         ]
       },
       {
         id: 'sabado',
         name: 'Sábado',
-        shortFocus: 'Pierna + Hombro/Trap',
-        title: 'Sábado — Pierna Completa, Gemelos, Hombro y Trapecio',
-        subtitle: 'Enfoque: Segunda sesión semanal de Tren Inferior + Deltoide Lateral/Frontal y Trapecio',
+        shortFocus: 'Recuperación',
+        title: 'Sábado — Recuperación Activa y Movilidad',
+        subtitle: 'Descanso del gimnasio • Caminata ligera, movilidad articular y descarga mental',
         exercises: [
-          {
-            id: 'sab_1',
-            name: 'Zancadas con mancuernas o Sentadilla Búlgara',
-            muscle: 'Pierna • Unilateral Cuádriceps/Glúteo',
-            sets: 3,
-            reps: '10 c/pierna',
-            baseWeight: 35,
-            weightUnit: 'lb c/u',
-            rest: 90,
-            ytUrl: 'https://www.youtube.com/watch?v=2C-uNgKwPLE',
-            notes: 'Paso amplio y descenso vertical controlado.'
-          },
-          {
-            id: 'sab_2',
-            name: 'Curl femoral sentado o Peso muerto con mancuernas',
-            muscle: 'Pierna • Isquiosurales',
-            sets: 3,
-            reps: '12',
-            baseWeight: 85,
-            weightUnit: 'lb',
-            rest: 75,
-            ytUrl: 'https://www.youtube.com/watch?v=ELOCsoDSmrg',
-            notes: 'Controla el retorno sin soltar la tensión.'
-          },
-          {
-            id: 'sab_3',
-            name: 'Elevación de talones sentado (Sóleo)',
-            muscle: 'Pierna • Gemelos',
-            sets: 4,
-            reps: '15-20',
-            baseWeight: 80,
-            weightUnit: 'lb',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=JbyjNymZOt0',
-            notes: 'Trabaja con rodilla flexionada para enfatizar el sóleo.'
-          },
-          {
-            id: 'sab_4',
-            name: 'Elevaciones laterales en polea baja',
-            muscle: 'Hombro • Deltoides Lateral',
-            sets: 4,
-            reps: '12-15',
-            baseWeight: 15,
-            weightUnit: 'lb',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=PPrzBWZDOhA',
-            notes: 'Tensión constante desde el inicio del movimiento.'
-          },
-          {
-            id: 'sab_5',
-            name: 'Encogimientos de hombros con mancuernas (Trapecio)',
-            muscle: 'Trapecio Superior',
-            sets: 3,
-            reps: '12-15',
-            baseWeight: 60,
-            weightUnit: 'lb c/u',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=cJRVVxmytaM',
-            notes: 'Eleva los hombros hacia las orejas sin rotarlos y sostén 1 segundo arriba.'
-          }
+          { id: 'sab_1', name: 'Caminata ligera y movilidad articular (25-30 min)', muscle: 'Recuperación Cardiovascular y Articular', sets: 1, reps: '25-30 min', baseWeight: 0, isBodyweight: true, weightUnit: 'Suave', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=L_xrDAtykMI', notes: 'Favorece el flujo sanguíneo y la recomposición sin añadir fatiga articular.' }
         ]
       },
       {
         id: 'domingo',
         name: 'Domingo',
-        shortFocus: 'Recuperación',
-        title: 'Domingo — Descanso Total y Recuperación Activa',
-        subtitle: 'Regeneración muscular, hidratación y movilidad articular suave',
+        shortFocus: 'Descanso Total',
+        title: 'Domingo — Descanso Total y Preparación Semanal',
+        subtitle: 'Regeneración muscular, hidratación y 7.5–8 horas de sueño',
         exercises: [
-          {
-            id: 'dom_1',
-            name: 'Caminata ligera y movilidad articular (20-30 min)',
-            muscle: 'Recuperación Cardiovascular y Articular',
-            sets: 1,
-            reps: '25 min',
-            baseWeight: 0,
-            isBodyweight: true,
-            weightUnit: 'Suave',
-            rest: 60,
-            ytUrl: 'https://www.youtube.com/watch?v=L_xrDAtykMI',
-            notes: 'Favorece el flujo sanguíneo para limpiar fatiga acumulada sin generar estrés.'
-          }
+          { id: 'dom_1', name: 'Estiramientos suaves y respiración (15-20 min)', muscle: 'Recuperación • Sistema Nervioso', sets: 1, reps: '15-20 min', baseWeight: 0, isBodyweight: true, weightUnit: 'Suave', rest: 60, ytUrl: 'https://www.youtube.com/watch?v=g_tea8ZNk5A', notes: 'Prepara el cuerpo para el lunes de espalda y bíceps.' }
         ]
       }
     ];
 
-    /* =========================================================================
-       2. ESTADO DE LA APLICACIÓN Y PERSISTENCIA POR SEMANAS
-       ========================================================================= */
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
     function cloneDays(daysArr) {
       return JSON.parse(JSON.stringify(daysArr)).map(day => ({
         ...day,
@@ -1800,52 +1518,29 @@
 
     function createInitialState() {
       const initialDays = cloneDays(DEFAULT_ROUTINE_DAYS);
+      const today = getTodayISO();
       return {
         currentWeek: 1,
         selectedDayId: 'lunes',
         activeExerciseIndex: 0,
         globalRounds: 0,
         days: initialDays,
-        weeksHistory: {
-          1: {
-            days: cloneDays(initialDays),
-            globalRounds: 0
-          }
-        },
-        biometrics: [
-          {
-            id: 'bio_init',
-            date: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }),
-            weight: 230,
-            height: 178,
-            chest: 112,
-            waist: 98,
-            arm: 41,
-            leg: 64,
-            note: 'Punto de partida inicial'
-          }
-        ]
+        weeksHistory: { 1: { days: cloneDays(initialDays), globalRounds: 0 } },
+        dailyLogs: { [today]: { rounds: 0, week: 1, dayId: 'lunes' } },
+        biometrics: [{ id: 'bio_init', date: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }), isoDate: today, weight: 230, height: 178, chest: 112, waist: 98, arm: 41, leg: 64, note: 'Punto de partida inicial' }]
       };
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('yasmastark_training_os_v4_mon_fri');
         if (!raw) return createInitialState();
         const parsed = JSON.parse(raw);
         if (!parsed || !Array.isArray(parsed.days)) return createInitialState();
         parsed.days = cloneDays(parsed.days);
-        if (!parsed.weeksHistory) {
-          parsed.weeksHistory = {
-            [parsed.currentWeek || 1]: {
-              days: cloneDays(parsed.days),
-              globalRounds: parsed.globalRounds || 0
-            }
-          };
-        }
-        if (!Array.isArray(parsed.biometrics) || parsed.biometrics.length === 0) {
-          parsed.biometrics = createInitialState().biometrics;
-        }
+        if (!parsed.weeksHistory) parsed.weeksHistory = { [parsed.currentWeek || 1]: { days: cloneDays(parsed.days), globalRounds: parsed.globalRounds || 0 } };
+        if (!parsed.dailyLogs || typeof parsed.dailyLogs !== 'object') parsed.dailyLogs = {};
+        if (!Array.isArray(parsed.biometrics) || parsed.biometrics.length === 0) parsed.biometrics = createInitialState().biometrics;
         return parsed;
       } catch (e) {
         return createInitialState();
@@ -1857,20 +1552,26 @@
     function saveState() {
       try {
         if (!appState.weeksHistory) appState.weeksHistory = {};
-        appState.weeksHistory[appState.currentWeek] = {
-          days: cloneDays(appState.days),
-          globalRounds: appState.globalRounds || 0
-        };
+        appState.weeksHistory[appState.currentWeek] = { days: cloneDays(appState.days), globalRounds: appState.globalRounds || 0 };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
+    }
+
+    function recordDailyRoundsDelta(delta) {
+      const today = getTodayISO();
+      if (!appState.dailyLogs) appState.dailyLogs = {};
+      if (!appState.dailyLogs[today]) {
+        appState.dailyLogs[today] = { rounds: 0, week: appState.currentWeek, dayId: appState.selectedDayId };
+      }
+      appState.dailyLogs[today].rounds = Math.max(0, (appState.dailyLogs[today].rounds || 0) + delta);
+      appState.dailyLogs[today].week = appState.currentWeek;
+      appState.dailyLogs[today].dayId = appState.selectedDayId;
     }
 
     function renderAll() {
       const latestBio = appState.biometrics[appState.biometrics.length - 1];
       const headerWeightEl = document.getElementById('header-weight-badge');
-      if (headerWeightEl && latestBio) {
-        headerWeightEl.textContent = `${latestBio.weight} lb ✎`;
-      }
+      if (headerWeightEl && latestBio) headerWeightEl.textContent = `${latestBio.weight} lb ✎`;
       renderProgressionBanner();
       renderDaysScroller();
       renderSelectedDay();
@@ -1888,15 +1589,14 @@
       const intensity = document.getElementById('phase-intensity-badge');
       const advice = document.getElementById('medical-coach-advice');
       if (!badge || !intensity || !advice) return;
-
       if (isDeload) {
         badge.textContent = `Semana ${w} • Descarga Articular (Deload)`;
         intensity.textContent = 'RIR 3-4 (Recuperación)';
         advice.textContent = '🩺 Nota Médico-Deportiva: Semana de descarga programada (-1 serie por ejercicio) para regenerar tendones, articulaciones y sistema nervioso.';
       } else if (w === 1) {
-        badge.textContent = 'Semana 1 • Adaptación Anatómica';
+        badge.textContent = 'Semana 1 • Adaptación Anatómica (Lun–Vie)';
         intensity.textContent = 'RIR 2-3';
-        advice.textContent = '🩺 Nota Médico-Deportiva: Semana base. Prioriza técnica limpia y control excéntrico antes de escalar cargas.';
+        advice.textContent = '🩺 Nota Médico-Deportiva: Semana base de lunes a viernes (sábado y domingo libres). Prioriza técnica limpia y control excéntrico.';
       } else {
         badge.textContent = `Semana ${w} • Sobrecarga Progresiva`;
         intensity.textContent = 'RIR 1-2';
@@ -1908,12 +1608,10 @@
       const scroller = document.getElementById('days-scroller');
       if (!scroller) return;
       scroller.innerHTML = '';
-
       appState.days.forEach(day => {
         const totalSets = day.exercises.reduce((acc, ex) => acc + ex.completedSets.length, 0);
         const doneSets = day.exercises.reduce((acc, ex) => acc + ex.completedSets.filter(Boolean).length, 0);
         const isDone = totalSets > 0 && doneSets === totalSets;
-
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = `day-chip ${day.id === appState.selectedDayId ? 'active' : ''}`;
@@ -1924,11 +1622,7 @@
           renderDaysScroller();
           renderSelectedDay();
         };
-
-        chip.innerHTML = `
-          <div class="day-name">${day.name} ${isDone ? '✓' : ''}</div>
-          <div class="day-focus">${day.shortFocus}</div>
-        `;
+        chip.innerHTML = `<div class="day-name">${day.name} ${isDone ? '✓' : ''}</div><div class="day-focus">${day.shortFocus}</div>`;
         scroller.appendChild(chip);
       });
     }
@@ -1936,77 +1630,47 @@
     function renderSelectedDay() {
       const day = appState.days.find(d => d.id === appState.selectedDayId) || appState.days[0];
       if (!day) return;
-
       document.getElementById('selected-day-title').textContent = day.title;
       document.getElementById('selected-day-subtitle').textContent = day.subtitle;
-
       const totalSets = day.exercises.reduce((acc, ex) => acc + ex.completedSets.length, 0);
       const doneSets = day.exercises.reduce((acc, ex) => acc + ex.completedSets.filter(Boolean).length, 0);
       const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
-
       document.getElementById('day-progress-fill').style.width = `${pct}%`;
       document.getElementById('day-progress-text').textContent = `${doneSets} / ${totalSets} Series`;
 
       const listEl = document.getElementById('exercise-list');
-      listEl.innerHTML = day.exercises
-        .map((ex, idx) => {
-          const allDone = ex.completedSets.length > 0 && ex.completedSets.every(Boolean);
-          const weightText = ex.isBodyweight
-            ? ex.weightUnit
-            : `${ex.displayWeight !== undefined ? ex.displayWeight : ex.baseWeight} ${ex.weightUnit}`;
-
-          const setsHtml = ex.completedSets
-            .map(
-              (checked, sIdx) => `
-              <button type="button" class="set-check-btn ${checked ? 'checked' : ''}" onclick="toggleExerciseSet('${ex.id}', ${sIdx}, false)">
-                <span>${checked ? '✓' : '○'}</span>
-                <span>S${sIdx + 1}</span>
-              </button>`
-            )
-            .join('');
-
-          return `
-            <article class="exercise-card ${allDone ? 'completed-card' : ''}">
-              <div class="ex-top-row">
-                <div>
-                  <span class="ex-muscle-tag">${ex.muscle}</span>
-                  <h3 class="ex-title">${idx + 1}. ${ex.name}</h3>
-                </div>
-                <div class="ex-actions-group">
-                  <button type="button" class="ios-btn btn-ghost" style="padding: 7px 11px; font-size: 0.78rem; color: var(--cyan-neon); border-color: var(--cyan-border);" onclick="openVideoModal('${ex.id}')">▶ Video</button>
-                  <button type="button" class="ios-btn btn-ghost" style="padding: 7px 11px; font-size: 0.78rem;" onclick="openEditExerciseModal('${ex.id}')">✎ Editar</button>
-                </div>
+      listEl.innerHTML = day.exercises.map((ex, idx) => {
+        const allDone = ex.completedSets.length > 0 && ex.completedSets.every(Boolean);
+        const weightText = ex.isBodyweight ? ex.weightUnit : `${ex.displayWeight !== undefined ? ex.displayWeight : ex.baseWeight} ${ex.weightUnit}`;
+        const setsHtml = ex.completedSets.map((checked, sIdx) => `
+          <button type="button" class="set-check-btn ${checked ? 'checked' : ''}" onclick="toggleExerciseSet('${ex.id}', ${sIdx}, false)">
+            <span>${checked ? '✓' : '○'}</span><span>S${sIdx + 1}</span>
+          </button>`).join('');
+        const completedBadgeHtml = allDone
+          ? `<span class="completed-badge">✓ Completado</span>`
+          : '';
+        return `
+          <article class="exercise-card ${allDone ? 'completed-card' : ''}">
+            <div class="ex-top-row">
+              <div><span class="ex-muscle-tag">${ex.muscle}</span>${completedBadgeHtml}<h3 class="ex-title">${idx + 1}. ${ex.name}</h3></div>
+              <div class="ex-actions-group">
+                <button type="button" class="ios-btn btn-ghost" style="padding: 7px 11px; font-size: 0.78rem; color: var(--cyan-neon); border-color: var(--cyan-border);" onclick="openVideoModal('${ex.id}')">▶ Video</button>
+                <button type="button" class="ios-btn btn-ghost" style="padding: 7px 11px; font-size: 0.78rem;" onclick="openEditExerciseModal('${ex.id}')">✎ Editar</button>
               </div>
-
-              <div class="ex-metrics-grid">
-                <div class="metric-box">
-                  <div class="metric-label">Series</div>
-                  <div class="metric-val">${ex.completedSets.length}</div>
-                </div>
-                <div class="metric-box">
-                  <div class="metric-label">Reps / Meta</div>
-                  <div class="metric-val">${ex.reps}</div>
-                </div>
-                <div class="metric-box">
-                  <div class="metric-label">Carga Sugerida</div>
-                  <div class="metric-val highlight">${weightText}</div>
-                </div>
-                <div class="metric-box">
-                  <div class="metric-label">Descanso</div>
-                  <div class="metric-val">${ex.rest}s</div>
-                </div>
-              </div>
-
-              ${ex.notes ? `<p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px;">💡 ${ex.notes}</p>` : ''}
-
-              <div class="sets-tracker-row">
-                <div class="set-checks-group">${setsHtml}</div>
-                <button type="button" class="ios-btn btn-ghost" style="padding: 7px 12px; font-size: 0.78rem;" onclick="startRestForExercise(${ex.rest})">⏱ Descansar (${ex.rest}s)</button>
-              </div>
-            </article>
-          `;
-        })
-        .join('');
+            </div>
+            <div class="ex-metrics-grid">
+              <div class="metric-box"><div class="metric-label">Series</div><div class="metric-val">${ex.completedSets.length}</div></div>
+              <div class="metric-box"><div class="metric-label">Reps / Meta</div><div class="metric-val">${ex.reps}</div></div>
+              <div class="metric-box"><div class="metric-label">Carga Sugerida</div><div class="metric-val highlight">${weightText}</div></div>
+              <div class="metric-box"><div class="metric-label">Descanso</div><div class="metric-val">${ex.rest}s</div></div>
+            </div>
+            ${ex.notes ? `<p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px;">💡 ${ex.notes}</p>` : ''}
+            <div class="sets-tracker-row">
+              <div class="set-checks-group" style="width:auto;">${setsHtml}</div>
+              <button type="button" class="ios-btn btn-ghost" style="padding: 7px 12px; font-size: 0.78rem;" onclick="startRestForExercise(${ex.rest})">⏱ Descansar (${ex.rest}s)</button>
+            </div>
+          </article>`;
+      }).join('');
     }
 
     function toggleExerciseSet(exId, setIndex, fromFullscreen = false) {
@@ -2015,17 +1679,15 @@
       const exIdx = day.exercises.findIndex(e => e.id === exId);
       if (exIdx === -1) return;
       const ex = day.exercises[exIdx];
-
       const newVal = !ex.completedSets[setIndex];
       ex.completedSets[setIndex] = newVal;
 
       if (newVal) {
         appState.globalRounds += 1;
+        recordDailyRoundsDelta(1);
         appState.activeExerciseIndex = exIdx;
         const autoStart = document.getElementById('auto-start-rest');
-        if (autoStart && autoStart.checked) {
-          startRestForExercise(ex.rest, true);
-        }
+        if (autoStart && autoStart.checked) startRestForExercise(ex.rest, true);
 
         const allDoneForEx = ex.completedSets.every(Boolean);
         if (allDoneForEx && exIdx + 1 < day.exercises.length) {
@@ -2036,12 +1698,14 @@
         }
       } else {
         appState.globalRounds = Math.max(0, appState.globalRounds - 1);
+        recordDailyRoundsDelta(-1);
       }
 
       saveState();
       renderDaysScroller();
       renderSelectedDay();
       updateRoundDisplays();
+      renderBiometrics();
       if (fromFullscreen || document.getElementById('fullscreen-timer-overlay').classList.contains('open')) {
         renderFullscreenActiveExercise();
       }
@@ -2050,9 +1714,7 @@
     function resetDayChecksAndCounters() {
       const day = appState.days.find(d => d.id === appState.selectedDayId);
       if (!day) return;
-      day.exercises.forEach(ex => {
-        ex.completedSets = ex.completedSets.map(() => false);
-      });
+      day.exercises.forEach(ex => { ex.completedSets = ex.completedSets.map(() => false); });
       appState.globalRounds = 0;
       appState.activeExerciseIndex = 0;
       fullResetTimerOnly();
@@ -2061,13 +1723,9 @@
       showToast('🧹 Checks y contador reiniciados para nueva sesión');
     }
 
-    /* =========================================================================
-       3. MOTOR PROCEDURAL MÉDICO-DEPORTIVO (PROGRESIÓN POR SEMANAS)
-       ========================================================================= */
     function generateNextProgressionWeek() {
       saveState();
       const nextWeek = appState.currentWeek + 1;
-
       if (appState.weeksHistory && appState.weeksHistory[nextWeek]) {
         appState.currentWeek = nextWeek;
         appState.days = cloneDays(appState.weeksHistory[nextWeek].days);
@@ -2078,52 +1736,33 @@
         showToast(`📅 Semana ${nextWeek} cargada desde historial`);
         return;
       }
-
       const isDeload = nextWeek % 4 === 0;
-      const prevDays = cloneDays(appState.days);
-
-      const progressedDays = prevDays.map(day => ({
+      const progressedDays = cloneDays(appState.days).map(day => ({
         ...day,
         exercises: day.exercises.map(ex => {
           const updated = { ...ex };
-          if (!updated.isBodyweight && typeof updated.displayWeight === 'number' && updated.displayWeight > 0) {
-            if (!isDeload) {
-              const increment = updated.displayWeight >= 100 ? 5 : 2.5;
-              if (nextWeek % 2 === 1) {
-                updated.displayWeight = Number((updated.displayWeight + increment).toFixed(1));
-              }
-            }
+          if (!updated.isBodyweight && typeof updated.displayWeight === 'number' && updated.displayWeight > 0 && !isDeload) {
+            const increment = updated.displayWeight >= 100 ? 5 : 2.5;
+            if (nextWeek % 2 === 1) updated.displayWeight = Number((updated.displayWeight + increment).toFixed(1));
           }
-
           let targetSets = updated.sets;
-          if (isDeload && targetSets > 2) {
-            targetSets = updated.sets - 1;
-          }
+          if (isDeload && targetSets > 2) targetSets = updated.sets - 1;
           updated.completedSets = Array(targetSets).fill(false);
           return updated;
         })
       }));
-
       appState.currentWeek = nextWeek;
       appState.days = progressedDays;
       appState.globalRounds = 0;
       appState.activeExerciseIndex = 0;
-
       saveState();
       renderAll();
-      showToast(
-        isDeload
-          ? `🩺 Semana ${nextWeek}: Descarga articular generada`
-          : `⚡ Semana ${nextWeek}: Progresión segura aplicada`
-      );
+      showToast(isDeload ? `🩺 Semana ${nextWeek}: Descarga articular generada` : `⚡ Semana ${nextWeek}: Progresión segura aplicada`);
     }
 
     function stepWeek(delta) {
       const targetWeek = appState.currentWeek + delta;
-      if (targetWeek < 1) {
-        showToast('Ya estás en la Semana 1');
-        return;
-      }
+      if (targetWeek < 1) { showToast('Ya estás en la Semana 1'); return; }
       saveState();
       if (appState.weeksHistory && appState.weeksHistory[targetWeek]) {
         appState.currentWeek = targetWeek;
@@ -2138,22 +1777,19 @@
       }
     }
 
-    /* =========================================================================
-       4. MODO ENTRENAMIENTO ACTIVO (PANTALLA COMPLETA), TEMPORIZADOR Y ROUNDS
-       ========================================================================= */
     let timerMode = 'countdown';
     let initialCountdownSec = 90;
     let remainingSec = 90;
     let elapsedSec = 0;
     let timerInterval = null;
     let isTimerRunning = false;
-    let fsVideoVisible = false;
+    let fsVideoLoadTimeout = null;
+    let lastBeepedSecond = null;
+    let finishAlarmPlayed = false;
 
     function formatMMSS(sec) {
       const safe = Math.max(0, Math.floor(sec));
-      const m = String(Math.floor(safe / 60)).padStart(2, '0');
-      const s = String(safe % 60).padStart(2, '0');
-      return `${m}:${s}`;
+      return `${String(Math.floor(safe / 60)).padStart(2, '0')}:${String(safe % 60).padStart(2, '0')}`;
     }
 
     function updateTimerDisplays() {
@@ -2161,106 +1797,120 @@
       const islandEl = document.getElementById('island-timer-display');
       const fsEl = document.getElementById('fs-timer-display');
       if (islandEl) islandEl.textContent = str;
-      if (fsEl) fsEl.textContent = str;
-
-      const dot1 = document.getElementById('timer-dot');
-      const dot2 = document.getElementById('fs-pulse-dot');
-      if (dot1) dot1.classList.toggle('running', isTimerRunning);
-      if (dot2) dot2.classList.toggle('running', isTimerRunning);
-
-      const startBtn = document.getElementById('fs-timer-start-btn');
-      if (startBtn) {
-        startBtn.textContent = isTimerRunning ? '⏸ Pausar' : '▶ Iniciar';
+      if (fsEl) {
+        fsEl.textContent = str;
+        const isAlert = timerMode === 'countdown' && isTimerRunning && remainingSec > 0 && remainingSec <= 3;
+        fsEl.classList.toggle('countdown-alert', isAlert);
       }
+      document.getElementById('timer-dot')?.classList.toggle('running', isTimerRunning);
+      document.getElementById('fs-pulse-dot')?.classList.toggle('running', isTimerRunning);
+      const startBtn = document.getElementById('fs-timer-start-btn');
+      if (startBtn) startBtn.textContent = isTimerRunning ? '⏸ Pausar' : '▶ Iniciar';
     }
 
     function updateRoundDisplays() {
       const r1 = document.getElementById('island-round-val');
-      const r2 = document.getElementById('fs-round-val');
       if (r1) r1.textContent = appState.globalRounds;
-      if (r2) r2.textContent = appState.globalRounds;
+    }
+
+    function buildYoutubeEmbedUrl(videoId) {
+      const params = new URLSearchParams({
+        rel: '0',
+        modestbranding: '1',
+        playsinline: '1'
+      });
+      return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+    }
+
+    function loadFullscreenYoutube(videoId, ytUrl) {
+      const container = document.getElementById('fs-video-container');
+      const iframe = document.getElementById('fs-youtube-iframe');
+      const fallback = document.getElementById('fs-yt-fallback');
+      const fallbackLink = document.getElementById('fs-yt-fallback-link');
+      if (!container || !iframe) return;
+
+      clearTimeout(fsVideoLoadTimeout);
+      if (!videoId) {
+        iframe.removeAttribute('data-vid');
+        iframe.src = '';
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      fallback?.classList.remove('show');
+      if (fallbackLink) fallbackLink.href = ytUrl || `https://www.youtube.com/watch?v=${videoId}`;
+
+      const targetSrc = buildYoutubeEmbedUrl(videoId);
+      if (iframe.getAttribute('data-vid') !== videoId || !iframe.src) {
+        iframe.setAttribute('data-vid', videoId);
+        iframe.src = targetSrc;
+      }
+    }
+
+    function retryFullscreenYoutube() {
+      const iframe = document.getElementById('fs-youtube-iframe');
+      const vid = iframe?.getAttribute('data-vid');
+      if (!iframe || !vid) return;
+      document.getElementById('fs-yt-fallback')?.classList.remove('show');
+      iframe.src = '';
+      requestAnimationFrame(() => {
+        iframe.src = `${buildYoutubeEmbedUrl(vid)}&_r=${Date.now()}`;
+      });
     }
 
     function openFullscreenTimer() {
-      const overlay = document.getElementById('fullscreen-timer-overlay');
-      overlay.classList.add('open');
+      document.getElementById('fullscreen-timer-overlay').classList.add('open');
+      document.getElementById('main-tab-bar')?.classList.add('hidden-in-fullscreen');
       renderFullscreenActiveExercise();
       updateTimerDisplays();
       updateRoundDisplays();
     }
 
     function closeFullscreenTimer() {
-      const overlay = document.getElementById('fullscreen-timer-overlay');
-      overlay.classList.remove('open');
+      clearTimeout(fsVideoLoadTimeout);
+      document.getElementById('fullscreen-timer-overlay').classList.remove('open');
+      document.getElementById('main-tab-bar')?.classList.remove('hidden-in-fullscreen');
       const fsIframe = document.getElementById('fs-youtube-iframe');
-      if (fsIframe) fsIframe.src = '';
-      fsVideoVisible = false;
-      const vidBox = document.getElementById('fs-video-container');
-      if (vidBox) vidBox.classList.add('hidden');
-      const toggleBtn = document.getElementById('fs-toggle-video-btn');
-      if (toggleBtn) toggleBtn.textContent = '▶ Ver Video';
+      if (fsIframe) {
+        fsIframe.removeAttribute('data-vid');
+        fsIframe.src = '';
+      }
     }
 
     function renderFullscreenActiveExercise() {
       const day = appState.days.find(d => d.id === appState.selectedDayId) || appState.days[0];
       if (!day || !day.exercises.length) return;
+      if (appState.activeExerciseIndex >= day.exercises.length) appState.activeExerciseIndex = 0;
 
-      if (appState.activeExerciseIndex >= day.exercises.length) {
-        appState.activeExerciseIndex = 0;
-      }
       const ex = day.exercises[appState.activeExerciseIndex];
-      const activeWeight = ex.isBodyweight
-        ? ex.weightUnit
-        : `${ex.displayWeight !== undefined ? ex.displayWeight : ex.baseWeight} ${ex.weightUnit}`;
+      const activeWeight = ex.isBodyweight ? ex.weightUnit : `${ex.displayWeight !== undefined ? ex.displayWeight : ex.baseWeight} ${ex.weightUnit}`;
 
       document.getElementById('fs-ex-counter-badge').textContent = `Ejercicio ${appState.activeExerciseIndex + 1} de ${day.exercises.length} • ${day.name}`;
       document.getElementById('fs-active-ex-name').textContent = ex.name;
       document.getElementById('fs-active-ex-meta').textContent = `${ex.muscle} • ${ex.completedSets.length} Series × ${ex.reps} • Carga: ${activeWeight} • Descanso: ${ex.rest}s`;
 
       const doneCount = ex.completedSets.filter(Boolean).length;
-      document.getElementById('fs-ex-sets-status').textContent = `${doneCount} / ${ex.completedSets.length} Completadas`;
+      const totalSets = ex.completedSets.length;
+      document.getElementById('fs-ex-sets-status').textContent = `${doneCount} / ${totalSets} Completadas`;
 
+      const nextIdx = ex.completedSets.findIndex(checked => !checked);
       const setsContainer = document.getElementById('fs-active-ex-sets');
-      setsContainer.innerHTML = ex.completedSets
-        .map(
-          (checked, sIdx) => `
-          <button type="button" class="set-check-btn ${checked ? 'checked' : ''}" style="height: 44px; min-width: 68px; font-size: 0.9rem;" onclick="toggleExerciseSet('${ex.id}', ${sIdx}, true)">
-            <span>${checked ? '✓' : '○'}</span>
-            <span>Ronda ${sIdx + 1}</span>
-          </button>`
-        )
-        .join('');
 
-      if (fsVideoVisible) {
-        const videoId = extractYoutubeVideoId(ex.ytUrl);
-        const fsIframe = document.getElementById('fs-youtube-iframe');
-        if (videoId && fsIframe) {
-          const targetSrc = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
-          if (fsIframe.src !== targetSrc) {
-            fsIframe.src = targetSrc;
-          }
-        }
-      }
-    }
-
-    function toggleFullscreenVideo() {
-      const day = appState.days.find(d => d.id === appState.selectedDayId) || appState.days[0];
-      const ex = day && day.exercises[appState.activeExerciseIndex];
-      const container = document.getElementById('fs-video-container');
-      const btn = document.getElementById('fs-toggle-video-btn');
-      const iframe = document.getElementById('fs-youtube-iframe');
-
-      fsVideoVisible = !fsVideoVisible;
-      if (fsVideoVisible && ex) {
-        const videoId = extractYoutubeVideoId(ex.ytUrl);
-        iframe.src = videoId ? `https://www.youtube-nocookie.com/embed/${videoId}?rel=0` : '';
-        container.classList.remove('hidden');
-        btn.textContent = '✕ Ocultar Video';
+      if (nextIdx !== -1) {
+        setsContainer.innerHTML = `
+          <button type="button" class="round-hero-btn" onclick="toggleExerciseSet('${ex.id}', ${nextIdx}, true)">
+            ${nextIdx + 1}
+          </button>`;
       } else {
-        iframe.src = '';
-        container.classList.add('hidden');
-        btn.textContent = '▶ Ver Video';
+        const lastIdx = Math.max(0, totalSets - 1);
+        setsContainer.innerHTML = `
+          <button type="button" class="round-hero-btn done" onclick="toggleExerciseSet('${ex.id}', ${lastIdx}, true)">
+            ✓ ${totalSets}
+          </button>`;
       }
+
+      loadFullscreenYoutube(extractYoutubeVideoId(ex.ytUrl), ex.ytUrl);
     }
 
     function navigateActiveExercise(delta) {
@@ -2280,43 +1930,39 @@
       const cdBtn = document.getElementById('mode-countdown-btn');
       const swBtn = document.getElementById('mode-stopwatch-btn');
       if (mode === 'countdown') {
-        cdBtn.style.borderColor = 'var(--cyan-neon)';
-        cdBtn.style.color = 'var(--cyan-neon)';
-        swBtn.style.borderColor = 'rgba(255,255,255,0.1)';
-        swBtn.style.color = 'var(--text-primary)';
+        cdBtn.style.borderColor = 'var(--cyan-neon)'; cdBtn.style.color = 'var(--cyan-neon)';
+        swBtn.style.borderColor = 'rgba(255,255,255,0.1)'; swBtn.style.color = 'var(--text-primary)';
         document.getElementById('island-mode-label').textContent = 'DESCANSO / CUENTA REGRESIVA';
       } else {
-        swBtn.style.borderColor = 'var(--cyan-neon)';
-        swBtn.style.color = 'var(--cyan-neon)';
-        cdBtn.style.borderColor = 'rgba(255,255,255,0.1)';
-        cdBtn.style.color = 'var(--text-primary)';
+        swBtn.style.borderColor = 'var(--cyan-neon)'; swBtn.style.color = 'var(--cyan-neon)';
+        cdBtn.style.borderColor = 'rgba(255,255,255,0.1)'; cdBtn.style.color = 'var(--text-primary)';
         document.getElementById('island-mode-label').textContent = 'CRONÓMETRO LIBRE';
       }
       updateTimerDisplays();
     }
 
-    function toggleTimerRunning() {
-      if (isTimerRunning) {
-        pauseTimer();
-      } else {
-        startTimer();
-      }
-    }
+    function toggleTimerRunning() { isTimerRunning ? pauseTimer() : startTimer(); }
 
     function startTimer() {
       if (isTimerRunning) return;
-      if (timerMode === 'countdown' && remainingSec <= 0) {
-        remainingSec = initialCountdownSec || 60;
-      }
+      if (timerMode === 'countdown' && remainingSec <= 0) remainingSec = initialCountdownSec || 60;
+      finishAlarmPlayed = false;
+      lastBeepedSecond = null;
       isTimerRunning = true;
       updateTimerDisplays();
       timerInterval = setInterval(() => {
         if (timerMode === 'countdown') {
-          remainingSec -= 1;
-          if (remainingSec <= 0) {
-            remainingSec = 0;
+          remainingSec = Math.max(0, remainingSec - 1);
+          if (remainingSec <= 3 && remainingSec > 0 && lastBeepedSecond !== remainingSec) {
+            lastBeepedSecond = remainingSec;
+            playCountdownTickSound(remainingSec);
+          }
+          if (remainingSec === 0) {
             pauseTimer();
-            playBeepSound();
+            if (!finishAlarmPlayed) {
+              finishAlarmPlayed = true;
+              playFinishAlarmOnce();
+            }
             showToast('⏰ ¡Tiempo de descanso terminado! Siguiente serie.');
           }
         } else {
@@ -2328,10 +1974,7 @@
 
     function pauseTimer() {
       isTimerRunning = false;
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
       updateTimerDisplays();
     }
 
@@ -2339,16 +1982,15 @@
       pauseTimer();
       remainingSec = 0;
       elapsedSec = 0;
+      finishAlarmPlayed = false;
+      lastBeepedSecond = null;
       updateTimerDisplays();
     }
 
     function fullResetTimerAndRounds() {
-      pauseTimer();
-      remainingSec = 0;
-      elapsedSec = 0;
+      fullResetTimerOnly();
       appState.globalRounds = 0;
       saveState();
-      updateTimerDisplays();
       updateRoundDisplays();
       showToast('↺ Cronómetro y contador reiniciados a 0');
     }
@@ -2357,6 +1999,8 @@
       if (timerMode === 'countdown') {
         remainingSec = Math.max(0, remainingSec + delta);
         initialCountdownSec = Math.max(10, remainingSec);
+        finishAlarmPlayed = false;
+        lastBeepedSecond = null;
       } else {
         elapsedSec = Math.max(0, elapsedSec + delta);
       }
@@ -2365,10 +2009,11 @@
 
     function setCustomTimerSeconds(sec) {
       pauseTimer();
-      timerMode = 'countdown';
       setTimerMode('countdown');
       initialCountdownSec = sec;
       remainingSec = sec;
+      finishAlarmPlayed = false;
+      lastBeepedSecond = null;
       updateTimerDisplays();
     }
 
@@ -2376,10 +2021,7 @@
       const mins = parseInt(document.getElementById('custom-min-input').value, 10) || 0;
       const secs = parseInt(document.getElementById('custom-sec-input').value, 10) || 0;
       const total = mins * 60 + secs;
-      if (total <= 0) {
-        showToast('Ingresa un tiempo mayor a 0 segundos');
-        return;
-      }
+      if (total <= 0) { showToast('Ingresa un tiempo mayor a 0 segundos'); return; }
       setCustomTimerSeconds(total);
       showToast(`⏱ Temporizador fijado en ${formatMMSS(total)}`);
     }
@@ -2387,18 +2029,10 @@
     function startRestForExercise(seconds, autoLaunch = false) {
       setCustomTimerSeconds(seconds || 90);
       startTimer();
-      if (!autoLaunch) {
-        showToast(`⏱ Descanso iniciado (${seconds}s)`);
-      }
+      if (!autoLaunch) showToast(`⏱ Descanso iniciado (${seconds}s)`);
     }
 
-    function changeGlobalRound(delta) {
-      appState.globalRounds = Math.max(0, appState.globalRounds + delta);
-      saveState();
-      updateRoundDisplays();
-    }
-
-    function playBeepSound() {
+    function playCountdownTickSound(sec) {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -2406,27 +2040,42 @@
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.45);
+        const freq = sec === 1 ? 1046.5 : 784;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.16, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.17);
       } catch (e) {}
     }
 
-    /* =========================================================================
-       5. REPRODUCTOR DE YOUTUBE INTEGRADO + PARSER ROBUSTO DE 11 CARACTERES
-       ========================================================================= */
+    function playFinishAlarmOnce() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [880, 1174.66];
+        notes.forEach((freq, idx) => {
+          const startAt = ctx.currentTime + idx * 0.22;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, startAt);
+          gain.gain.setValueAtTime(0.24, startAt);
+          gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.34);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(startAt); osc.stop(startAt + 0.36);
+        });
+      } catch (e) {}
+    }
+
     let activeVideoExerciseId = null;
 
     function extractYoutubeVideoId(url) {
       if (!url || typeof url !== 'string') return '';
       const trimmed = url.trim();
       if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
-      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-      const match = trimmed.match(regExp);
+      const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       return match ? match[1] : '';
     }
 
@@ -2434,25 +2083,21 @@
       const day = appState.days.find(d => d.id === appState.selectedDayId);
       const ex = day && day.exercises.find(e => e.id === exId);
       if (!ex) return;
-
       activeVideoExerciseId = exId;
       document.getElementById('video-modal-muscle').textContent = ex.muscle;
       document.getElementById('video-modal-title').textContent = ex.name;
       document.getElementById('video-modal-tips').textContent = ex.notes || 'Ejecuta el movimiento con control técnico.';
       document.getElementById('quick-yt-url-input').value = ex.ytUrl || '';
-
       const videoId = extractYoutubeVideoId(ex.ytUrl);
       const iframe = document.getElementById('youtube-embed-iframe');
       const fallbackLink = document.getElementById('external-yt-fallback');
-
       if (videoId) {
-        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+        iframe.src = buildYoutubeEmbedUrl(videoId);
         fallbackLink.href = `https://www.youtube.com/watch?v=${videoId}`;
       } else {
         iframe.src = '';
         fallbackLink.href = ex.ytUrl || 'https://www.youtube.com';
       }
-
       openModal('video-modal');
     }
 
@@ -2460,44 +2105,33 @@
       if (!activeVideoExerciseId) return;
       const newUrl = document.getElementById('quick-yt-url-input').value.trim();
       const videoId = extractYoutubeVideoId(newUrl);
-      if (!videoId) {
-        showToast('⚠️ Enlace de YouTube no válido. Pega una URL de video.');
-        return;
-      }
-
+      if (!videoId) { showToast('⚠️ Enlace de YouTube no válido.'); return; }
       const day = appState.days.find(d => d.id === appState.selectedDayId);
       const ex = day && day.exercises.find(e => e.id === activeVideoExerciseId);
       if (ex) {
         ex.ytUrl = `https://www.youtube.com/watch?v=${videoId}`;
         saveState();
-        document.getElementById('youtube-embed-iframe').src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+        document.getElementById('youtube-embed-iframe').src = buildYoutubeEmbedUrl(videoId);
         document.getElementById('external-yt-fallback').href = ex.ytUrl;
         showToast('✅ Video de YouTube actualizado');
       }
     }
 
-    /* =========================================================================
-       6. EDICIÓN, CREACIÓN Y ELIMINACIÓN DE EJERCICIOS
-       ========================================================================= */
     function openEditExerciseModal(exId) {
       const day = appState.days.find(d => d.id === appState.selectedDayId);
       const ex = day && day.exercises.find(e => e.id === exId);
       if (!ex) return;
-
       document.getElementById('edit-modal-heading').textContent = 'Editar Parámetros del Ejercicio';
       document.getElementById('edit-ex-id').value = ex.id;
       document.getElementById('edit-ex-name').value = ex.name;
       document.getElementById('edit-ex-muscle').value = ex.muscle;
       document.getElementById('edit-ex-sets').value = ex.completedSets.length;
       document.getElementById('edit-ex-reps').value = ex.reps;
-      document.getElementById('edit-ex-weight').value = ex.isBodyweight
-        ? ex.weightUnit
-        : `${ex.displayWeight !== undefined ? ex.displayWeight : ex.baseWeight} ${ex.weightUnit}`;
+      document.getElementById('edit-ex-weight').value = ex.isBodyweight ? ex.weightUnit : `${ex.displayWeight !== undefined ? ex.displayWeight : ex.baseWeight} ${ex.weightUnit}`;
       document.getElementById('edit-ex-rest').value = ex.rest;
       document.getElementById('edit-ex-yt').value = ex.ytUrl || '';
       document.getElementById('edit-ex-notes').value = ex.notes || '';
       document.getElementById('delete-ex-btn').style.display = 'inline-flex';
-
       openModal('edit-exercise-modal');
     }
 
@@ -2513,7 +2147,6 @@
       document.getElementById('edit-ex-yt').value = '';
       document.getElementById('edit-ex-notes').value = '';
       document.getElementById('delete-ex-btn').style.display = 'none';
-
       openModal('edit-exercise-modal');
     }
 
@@ -2521,7 +2154,6 @@
       event.preventDefault();
       const day = appState.days.find(d => d.id === appState.selectedDayId);
       if (!day) return;
-
       const id = document.getElementById('edit-ex-id').value;
       const name = document.getElementById('edit-ex-name').value.trim();
       const muscle = document.getElementById('edit-ex-muscle').value.trim();
@@ -2531,7 +2163,6 @@
       const rest = Math.max(15, parseInt(document.getElementById('edit-ex-rest').value, 10) || 75);
       const ytUrl = document.getElementById('edit-ex-yt').value.trim();
       const notes = document.getElementById('edit-ex-notes').value.trim();
-
       const numMatch = rawWeight.match(/^(\d+(?:\.\d+)?)\s*(.*)$/);
       const isBodyweight = !numMatch;
       const numericWeight = numMatch ? parseFloat(numMatch[1]) : 0;
@@ -2540,44 +2171,15 @@
       if (id) {
         const ex = day.exercises.find(e => e.id === id);
         if (ex) {
-          ex.name = name;
-          ex.muscle = muscle;
-          ex.sets = sets;
-          ex.reps = reps;
-          ex.isBodyweight = isBodyweight;
-          ex.baseWeight = numericWeight;
-          ex.displayWeight = numericWeight;
-          ex.weightUnit = unit;
-          ex.rest = rest;
-          ex.ytUrl = ytUrl;
-          ex.notes = notes;
-          ex.completedSets = Array(sets)
-            .fill(false)
-            .map((_, i) => Boolean(ex.completedSets[i]));
+          Object.assign(ex, { name, muscle, sets, reps, isBodyweight, baseWeight: numericWeight, displayWeight: numericWeight, weightUnit: unit, rest, ytUrl, notes });
+          ex.completedSets = Array(sets).fill(false).map((_, i) => Boolean(ex.completedSets[i]));
         }
         showToast('✅ Ejercicio actualizado');
       } else {
-        day.exercises.push({
-          id: `custom_${Date.now()}`,
-          name,
-          muscle,
-          sets,
-          reps,
-          baseWeight: numericWeight,
-          displayWeight: numericWeight,
-          isBodyweight,
-          weightUnit: unit,
-          rest,
-          ytUrl,
-          notes,
-          completedSets: Array(sets).fill(false)
-        });
+        day.exercises.push({ id: `custom_${Date.now()}`, name, muscle, sets, reps, baseWeight: numericWeight, displayWeight: numericWeight, isBodyweight, weightUnit: unit, rest, ytUrl, notes, completedSets: Array(sets).fill(false) });
         showToast('✅ Nuevo ejercicio agregado');
       }
-
-      saveState();
-      closeModal('edit-exercise-modal');
-      renderAll();
+      saveState(); closeModal('edit-exercise-modal'); renderAll();
     }
 
     function deleteCurrentExercise() {
@@ -2586,15 +2188,10 @@
       if (!day || !id) return;
       day.exercises = day.exercises.filter(e => e.id !== id);
       appState.activeExerciseIndex = 0;
-      saveState();
-      closeModal('edit-exercise-modal');
-      renderAll();
+      saveState(); closeModal('edit-exercise-modal'); renderAll();
       showToast('🗑 Ejercicio eliminado');
     }
 
-    /* =========================================================================
-       7. BIOMETRÍA, DATOS INICIALES EDITABLES Y GRÁFICO DE PROGRESO
-       ========================================================================= */
     function openInitialBiometricModal() {
       const base = appState.biometrics[0] || { weight: 230, height: 178, chest: 112, waist: 98, arm: 41, leg: 64, note: '' };
       document.getElementById('bio-modal-title').textContent = 'Editar Datos Iniciales (Base)';
@@ -2626,12 +2223,13 @@
     function saveBiometricEntry(event) {
       event.preventDefault();
       const mode = document.getElementById('bio-edit-mode').value;
+      const today = getTodayISO();
       const entry = {
         id: mode === 'initial' ? 'bio_init' : `bio_${Date.now()}`,
-        date:
-          mode === 'initial' && appState.biometrics[0]
-            ? appState.biometrics[0].date
-            : new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }),
+        date: mode === 'initial' && appState.biometrics[0] ? appState.biometrics[0].date : new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }),
+        isoDate: mode === 'initial' && appState.biometrics[0]?.isoDate ? appState.biometrics[0].isoDate : today,
+        week: appState.currentWeek,
+        roundsAtEntry: appState.globalRounds || 0,
         weight: parseFloat(document.getElementById('bio-weight').value) || 230,
         height: parseFloat(document.getElementById('bio-height').value) || 178,
         chest: parseFloat(document.getElementById('bio-chest').value) || null,
@@ -2640,75 +2238,99 @@
         leg: parseFloat(document.getElementById('bio-leg').value) || null,
         note: document.getElementById('bio-note').value.trim()
       };
-
-      if (mode === 'initial') {
-        appState.biometrics[0] = entry;
-      } else {
-        appState.biometrics.push(entry);
-      }
-
-      saveState();
-      closeModal('biometric-modal');
-      renderAll();
+      if (mode === 'initial') appState.biometrics[0] = entry; else appState.biometrics.push(entry);
+      saveState(); closeModal('biometric-modal'); renderAll();
       showToast(mode === 'initial' ? '✅ Datos iniciales actualizados' : '📊 Nueva medición guardada');
+    }
+
+    function computePeriodSummaries() {
+      const logs = appState.dailyLogs || {};
+      const today = getTodayISO();
+      const now = new Date();
+      const startOfWeek = new Date(now);
+      const dayOfWeek = (now.getDay() + 6) % 7;
+      startOfWeek.setDate(now.getDate() - dayOfWeek);
+      startOfWeek.setHours(0, 0, 0, 0);
+
+      const currentMonthPrefix = today.slice(0, 7);
+      const currentYearPrefix = today.slice(0, 4);
+
+      let dayRounds = 0, weekRounds = 0, monthRounds = 0, yearRounds = 0;
+      let activeDaysMonth = 0, activeDaysYear = 0;
+
+      Object.entries(logs).forEach(([iso, info]) => {
+        const r = Number(info?.rounds || 0);
+        if (iso === today) dayRounds += r;
+        const dt = new Date(`${iso}T00:00:00`);
+        if (!Number.isNaN(dt.getTime()) && dt >= startOfWeek) weekRounds += r;
+        if (iso.startsWith(currentMonthPrefix)) {
+          monthRounds += r;
+          if (r > 0) activeDaysMonth += 1;
+        }
+        if (iso.startsWith(currentYearPrefix)) {
+          yearRounds += r;
+          if (r > 0) activeDaysYear += 1;
+        }
+      });
+
+      return { dayRounds, weekRounds, monthRounds, yearRounds, activeDaysMonth, activeDaysYear };
     }
 
     function renderBiometrics() {
       const grid = document.getElementById('biometric-summary-grid');
+      const periodGrid = document.getElementById('period-summary-grid');
+      const tableBody = document.getElementById('progress-table-body');
       const histList = document.getElementById('biometric-history-list');
       if (!grid || !histList) return;
 
       const base = appState.biometrics[0];
       const latest = appState.biometrics[appState.biometrics.length - 1];
       const diff = Number((latest.weight - base.weight).toFixed(1));
-      const diffSign = diff > 0 ? `+${diff}` : `${diff}`;
-
-      const heightM = (latest.height || 178) / 100;
-      const weightKg = latest.weight * 0.453592;
-      const imc = (weightKg / (heightM * heightM)).toFixed(1);
+      const imc = ((latest.weight * 0.453592) / Math.pow((latest.height || 178) / 100, 2)).toFixed(1);
 
       grid.innerHTML = `
-        <div class="stat-tile">
-          <div style="font-size: 0.72rem; color: var(--text-secondary);">PESO ACTUAL</div>
-          <div class="val">${latest.weight} lb</div>
-          <div style="font-size: 0.74rem; color: var(--success);">Cambio: ${diffSign} lb</div>
-        </div>
-        <div class="stat-tile">
-          <div style="font-size: 0.72rem; color: var(--text-secondary);">ESTATURA / IMC</div>
-          <div class="val">${latest.height} cm</div>
-          <div style="font-size: 0.74rem; color: var(--text-secondary);">IMC ref: ${imc}</div>
-        </div>
-        <div class="stat-tile">
-          <div style="font-size: 0.72rem; color: var(--text-secondary);">PECHO / CINTURA</div>
-          <div class="val" style="font-size: 1.15rem;">${latest.chest || '--'} / ${latest.waist || '--'} cm</div>
-          <div style="font-size: 0.74rem; color: var(--text-secondary);">Torso</div>
-        </div>
-        <div class="stat-tile">
-          <div style="font-size: 0.72rem; color: var(--text-secondary);">BRAZO / PIERNA</div>
-          <div class="val" style="font-size: 1.15rem;">${latest.arm || '--'} / ${latest.leg || '--'} cm</div>
-          <div style="font-size: 0.74rem; color: var(--text-secondary);">Extremidades</div>
-        </div>
-      `;
+        <div class="stat-tile"><div style="font-size: 0.72rem; color: var(--text-secondary);">PESO ACTUAL</div><div class="val">${latest.weight} lb</div><div style="font-size: 0.74rem; color: var(--success);">Cambio: ${diff > 0 ? `+${diff}` : diff} lb</div></div>
+        <div class="stat-tile"><div style="font-size: 0.72rem; color: var(--text-secondary);">ESTATURA / IMC</div><div class="val">${latest.height} cm</div><div style="font-size: 0.74rem; color: var(--text-secondary);">IMC ref: ${imc}</div></div>
+        <div class="stat-tile"><div style="font-size: 0.72rem; color: var(--text-secondary);">PECHO / CINTURA</div><div class="val" style="font-size: 1.15rem;">${latest.chest || '--'} / ${latest.waist || '--'} cm</div><div style="font-size: 0.74rem; color: var(--text-secondary);">Torso</div></div>
+        <div class="stat-tile"><div style="font-size: 0.72rem; color: var(--text-secondary);">BRAZO / PIERNA</div><div class="val" style="font-size: 1.15rem;">${latest.arm || '--'} / ${latest.leg || '--'} cm</div><div style="font-size: 0.74rem; color: var(--text-secondary);">Extremidades</div></div>`;
+
+      const p = computePeriodSummaries();
+      if (periodGrid) {
+        periodGrid.innerHTML = `
+          <div class="stat-tile"><div style="font-size: 0.72rem; color: var(--text-secondary);">RESUMEN DÍA</div><div class="val">${p.dayRounds}</div><div style="font-size: 0.74rem; color: var(--text-secondary);">Rondas/series hoy</div></div>
+          <div class="stat-tile"><div style="font-size: 0.72rem; color: var(--text-secondary);">RESUMEN SEMANA</div><div class="val">${p.weekRounds}</div><div style="font-size: 0.74rem; color: var(--cyan-neon);">Semana ${appState.currentWeek}</div></div>
+          <div class="stat-tile"><div style="font-size: 0.72rem; color: var(--text-secondary);">RESUMEN MES</div><div class="val">${p.monthRounds}</div><div style="font-size: 0.74rem; color: var(--text-secondary);">${p.activeDaysMonth} días activos</div></div>
+          <div class="stat-tile"><div style="font-size: 0.72rem; color: var(--text-secondary);">RESUMEN AÑO</div><div class="val">${p.yearRounds}</div><div style="font-size: 0.74rem; color: var(--success);">${p.activeDaysYear} días activos</div></div>`;
+      }
+
+      if (tableBody) {
+        const logs = appState.dailyLogs || {};
+        const rows = [...appState.biometrics].reverse().map(item => {
+          const iso = item.isoDate || getTodayISO();
+          const dayRounds = logs[iso]?.rounds ?? (item.roundsAtEntry ?? appState.globalRounds ?? 0);
+          const weekNum = item.week || appState.currentWeek;
+          return `
+            <tr>
+              <td>${item.date}</td>
+              <td>Sem ${weekNum}</td>
+              <td style="color: var(--cyan-neon); font-weight: 700;">${dayRounds}</td>
+              <td>${item.weight} lb</td>
+              <td>${item.chest ? `${item.chest} cm` : '--'}</td>
+              <td>${item.waist ? `${item.waist} cm` : '--'}</td>
+              <td>${item.arm ? `${item.arm} cm` : '--'}</td>
+              <td>${item.leg ? `${item.leg} cm` : '--'}</td>
+              <td class="note-cell">${item.note || 'Registro corporal'}</td>
+            </tr>`;
+        }).join('');
+        tableBody.innerHTML = rows;
+      }
 
       document.getElementById('weight-delta-label').textContent = `Base inicial: ${base.weight} lb • Actual: ${latest.weight} lb`;
-
-      histList.innerHTML = [...appState.biometrics]
-        .reverse()
-        .map(
-          item => `
-          <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-            <div>
-              <strong style="color: var(--cyan-neon); font-family: 'JetBrains Mono', monospace;">${item.weight} lb</strong>
-              <span style="font-size: 0.78rem; color: var(--text-secondary); margin-left: 8px;">${item.date}</span>
-              ${item.note ? `<div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 3px;">${item.note}</div>` : ''}
-            </div>
-            <div style="font-size: 0.76rem; color: var(--text-muted);">
-              Pecho: ${item.chest || '-'}cm • Cintura: ${item.waist || '-'}cm • Brazo: ${item.arm || '-'}cm
-            </div>
-          </div>`
-        )
-        .join('');
-
+      histList.innerHTML = [...appState.biometrics].reverse().map(item => `
+        <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div><strong style="color: var(--cyan-neon); font-family: 'JetBrains Mono', monospace;">${item.weight} lb</strong><span style="font-size: 0.78rem; color: var(--text-secondary); margin-left: 8px;">${item.date}</span>${item.note ? `<div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 3px;">${item.note}</div>` : ''}</div>
+          <div style="font-size: 0.76rem; color: var(--text-muted);">Pecho: ${item.chest || '-'}cm • Cintura: ${item.waist || '-'}cm • Brazo: ${item.arm || '-'}cm</div>
+        </div>`).join('');
       drawProgressChart();
     }
 
@@ -2718,125 +2340,64 @@
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
       if (rect.width === 0) return;
-      canvas.width = rect.width * dpr;
-      canvas.height = 210 * dpr;
+      canvas.width = rect.width * dpr; canvas.height = 210 * dpr;
       const ctx = canvas.getContext('2d');
       ctx.scale(dpr, dpr);
-
-      const w = rect.width;
-      const h = 210;
-      ctx.clearRect(0, 0, w, h);
-
-      const data = appState.biometrics;
-      const pad = { top: 24, right: 24, bottom: 30, left: 46 };
-      const plotW = w - pad.left - pad.right;
-      const plotH = h - pad.top - pad.bottom;
-
-      const weights = data.map(d => d.weight);
-      const minW = Math.min(...weights) - 5;
-      const maxW = Math.max(...weights) + 5;
-      const range = Math.max(1, maxW - minW);
-
-      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-      ctx.lineWidth = 1;
+      const w = rect.width, h = 210, pad = { top: 24, right: 24, bottom: 30, left: 46 };
+      const plotW = w - pad.left - pad.right, plotH = h - pad.top - pad.bottom;
+      const weights = appState.biometrics.map(d => d.weight);
+      const minW = Math.min(...weights) - 5, maxW = Math.max(...weights) + 5, range = Math.max(1, maxW - minW);
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
       for (let i = 0; i <= 3; i++) {
         const y = pad.top + (plotH / 3) * i;
-        ctx.beginPath();
-        ctx.moveTo(pad.left, y);
-        ctx.lineTo(w - pad.right, y);
-        ctx.stroke();
-
-        const valLabel = (maxW - (range / 3) * i).toFixed(0);
-        ctx.fillStyle = '#8ea3b8';
-        ctx.font = '11px JetBrains Mono, monospace';
-        ctx.fillText(valLabel, 8, y + 4);
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+        ctx.fillStyle = '#8ea3b8'; ctx.font = '11px JetBrains Mono, monospace';
+        ctx.fillText((maxW - (range / 3) * i).toFixed(0), 8, y + 4);
       }
-
-      const points = data.map((d, idx) => {
-        const x = data.length === 1 ? pad.left + plotW / 2 : pad.left + (plotW / (data.length - 1)) * idx;
-        const y = pad.top + plotH - ((d.weight - minW) / range) * plotH;
-        return { x, y, label: d.weight };
-      });
-
+      const points = appState.biometrics.map((d, idx) => ({
+        x: appState.biometrics.length === 1 ? pad.left + plotW / 2 : pad.left + (plotW / (appState.biometrics.length - 1)) * idx,
+        y: pad.top + plotH - ((d.weight - minW) / range) * plotH,
+        label: d.weight
+      }));
       if (points.length > 1) {
-        ctx.beginPath();
-        ctx.strokeStyle = '#00f5ff';
-        ctx.lineWidth = 3;
-        ctx.shadowColor = 'rgba(0, 245, 255, 0.6)';
-        ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.strokeStyle = '#00f5ff'; ctx.lineWidth = 3; ctx.shadowColor = 'rgba(0, 245, 255, 0.6)'; ctx.shadowBlur = 12;
         points.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
-        ctx.stroke();
-        ctx.shadowBlur = 0;
+        ctx.stroke(); ctx.shadowBlur = 0;
       }
-
       points.forEach(pt => {
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
-        ctx.fillStyle = '#00f5ff';
-        ctx.fill();
-        ctx.fillStyle = '#f4f9ff';
-        ctx.font = 'bold 11px JetBrains Mono, monospace';
-        ctx.fillText(`${pt.label}`, pt.x - 14, pt.y - 10);
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2); ctx.fillStyle = '#00f5ff'; ctx.fill();
+        ctx.fillStyle = '#f4f9ff'; ctx.font = 'bold 11px JetBrains Mono, monospace'; ctx.fillText(`${pt.label}`, pt.x - 14, pt.y - 10);
       });
     }
 
-    /* =========================================================================
-       8. NAVEGACIÓN, MODALES, RESPALDO JSON Y PARTÍCULAS CYAN NEÓN
-       ========================================================================= */
     function switchMainTab(tabName) {
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.tab-item').forEach(btn => btn.classList.remove('active'));
-
-      const view = document.getElementById(`view-${tabName}`);
-      const tab = document.getElementById(`tab-${tabName}`);
-      if (view) view.classList.add('active');
-      if (tab) tab.classList.add('active');
-
-      if (tabName === 'progress') {
-        setTimeout(drawProgressChart, 50);
-      }
+      document.getElementById(`view-${tabName}`)?.classList.add('active');
+      document.getElementById(`tab-${tabName}`)?.classList.add('active');
+      if (tabName === 'progress') setTimeout(drawProgressChart, 50);
     }
 
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('open');
-    }
-
+    function openModal(id) { document.getElementById(id)?.classList.add('open'); }
     function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('open');
-      if (id === 'video-modal') {
-        const iframe = document.getElementById('youtube-embed-iframe');
-        if (iframe) iframe.src = '';
-      }
+      document.getElementById(id)?.classList.remove('open');
+      if (id === 'video-modal') { const iframe = document.getElementById('youtube-embed-iframe'); if (iframe) iframe.src = ''; }
     }
-
-    function closeModalOnBackdrop(event, id) {
-      if (event.target.id === id) {
-        closeModal(id);
-      }
-    }
-
-    function confirmResetApp() {
-      openModal('reset-confirm-modal');
-    }
+    function closeModalOnBackdrop(event, id) { if (event.target.id === id) closeModal(id); }
+    function confirmResetApp() { openModal('reset-confirm-modal'); }
 
     function executeFactoryReset() {
       localStorage.removeItem(STORAGE_KEY);
       appState = createInitialState();
-      saveState();
-      closeModal('reset-confirm-modal');
-      renderAll();
-      showToast('🔄 Rutina restaurada a Semana 1');
+      saveState(); closeModal('reset-confirm-modal'); renderAll();
+      showToast('🔄 Rutina restaurada a Semana 1 (Lun–Vie)');
     }
 
     function exportDataJSON() {
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `YasmaStark_Rutina_Sem${appState.currentWeek}.json`;
-      a.click();
+      a.href = url; a.download = `YasmaStark_Rutina_LunVie_Sem${appState.currentWeek}.json`; a.click();
       URL.revokeObjectURL(url);
       showToast('⬇ Respaldo descargado');
     }
@@ -2848,17 +2409,9 @@
       reader.onload = e => {
         try {
           const imported = JSON.parse(e.target.result);
-          if (imported && Array.isArray(imported.days)) {
-            appState = imported;
-            saveState();
-            renderAll();
-            showToast('⬆ Respaldo restaurado con éxito');
-          } else {
-            showToast('⚠️ Archivo JSON inválido');
-          }
-        } catch (err) {
-          showToast('⚠️ Error al leer el respaldo');
-        }
+          if (imported && Array.isArray(imported.days)) { appState = imported; saveState(); renderAll(); showToast('⬆ Respaldo restaurado con éxito'); }
+          else showToast('⚠️ Archivo JSON inválido');
+        } catch (err) { showToast('⚠️ Error al leer el respaldo'); }
       };
       reader.readAsText(file);
     }
@@ -2867,8 +2420,7 @@
     function showToast(msg) {
       const toast = document.getElementById('ios-toast');
       if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.add('show');
+      toast.textContent = msg; toast.classList.add('show');
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => toast.classList.remove('show'), 2800);
     }
@@ -2877,41 +2429,17 @@
       const canvas = document.getElementById('particle-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      const particles = Array.from({ length: 42 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.1 + 0.7,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: -Math.random() * 0.45 - 0.12,
-        alpha: Math.random() * 0.55 + 0.2
-      }));
-
+      let width = (canvas.width = window.innerWidth), height = (canvas.height = window.innerHeight);
+      window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+      const particles = Array.from({ length: 42 }, () => ({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 2.1 + 0.7, vx: (Math.random() - 0.5) * 0.35, vy: -Math.random() * 0.45 - 0.12, alpha: Math.random() * 0.55 + 0.2 }));
       function animateParticles() {
         ctx.clearRect(0, 0, width, height);
         particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.y < -10) {
-            p.y = height + 10;
-            p.x = Math.random() * width;
-          }
-          if (p.x < 0) p.x = width;
-          if (p.x > width) p.x = 0;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(0, 245, 255, ${p.alpha})`;
-          ctx.shadowColor = '#00f5ff';
-          ctx.shadowBlur = 8;
-          ctx.fill();
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+          if (p.x < 0) p.x = width; if (p.x > width) p.x = 0;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 245, 255, ${p.alpha})`; ctx.shadowColor = '#00f5ff'; ctx.shadowBlur = 8; ctx.fill();
         });
         ctx.shadowBlur = 0;
         requestAnimationFrame(animateParticles);
@@ -2919,11 +2447,7 @@
       animateParticles();
     }
 
-    window.onload = function () {
-      initParticles();
-      renderAll();
-      updateTimerDisplays();
-    };
+    window.onload = function () { initParticles(); renderAll(); updateTimerDisplays(); };
   </script>
 </body>
 </html>
